@@ -66,10 +66,12 @@ function ToastItem({ onDismiss, toast }: { onDismiss: () => void; toast: Toast }
   return (
     <div className={`${styles.toast} ${toneClasses[toast.tone]}`} role={toast.tone === "error" ? "alert" : "status"}>
       <div className={styles.content}>
+        <span aria-hidden="true" className={styles.icon}>
+          {toast.tone === "error" ? "!" : toast.tone === "success" ? (
+            <svg viewBox="0 0 24 24" fill="none"><path d="m4 12 5 5L20 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          ) : "i"}
+        </span>
         <p>{toast.message}</p>
-        <button aria-label="Dismiss notification" className={styles.dismiss} onClick={onDismiss} type="button">
-          ×
-        </button>
       </div>
       <span aria-hidden="true" className={styles.progress} style={{ animationDuration: `${toast.duration}ms` }} />
     </div>

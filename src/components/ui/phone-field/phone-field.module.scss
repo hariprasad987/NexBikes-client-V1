@@ -38,17 +38,34 @@
 
 .countrySelect > button {
   min-height: 3.125rem;
+  gap: 0.25rem;
   border-radius: 0.75rem 0 0 0.75rem;
   background: var(--color-surface-muted);
-  padding-inline: 0.875rem 1.125rem;
-  font-size: var(--text-ui-small);
+  padding-inline: 0.75rem 0.5rem;
+  font-size: var(--text-ui-body);
 }
 
-.countrySelect > ul {
+.countrySelect > div:last-child {
   width: min(22rem, calc(100vw - 2rem));
   min-width: 12rem;
   max-width: calc(100vw - 2rem);
 }
+
+.countryValue {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.flag {
+  flex: none;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.srOnly { @include visually-hidden; }
 
 .phoneInput {
   position: relative;

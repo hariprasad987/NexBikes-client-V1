@@ -95,7 +95,7 @@ export function SearchableSelectField({
   const selectedIndex = options.findIndex((option) => option.value === value);
   const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : undefined;
   const hasSelection = Boolean(value || selectedOption || selectedContent);
-  const displayedValue = selectedOption?.label || selectedContent || placeholder;
+  const displayedValue = selectedContent || selectedOption?.label || placeholder;
   const displaysPlaceholder = !selectedOption?.label && !selectedContent;
   const [activeIndex, setActiveIndex] = useState(
     selectedIndex >= 0 ? selectedIndex : getFirstEnabledIndex(options),
@@ -262,7 +262,7 @@ export function SearchableSelectField({
         <span className={displaysPlaceholder ? styles.placeholder : styles.value} id={valueId}>
           {displayedValue}
         </span>
-        <Icon name="chevron" size={10} />
+        <Icon className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`} name="chevron" size={10} />
       </button>
       {hasSelection && onClear && !disabled && (
         <button

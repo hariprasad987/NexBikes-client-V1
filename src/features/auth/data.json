@@ -72,6 +72,30 @@
       "year": "2022"
     }
   ],
+  "planFeatures": {
+    "free": [
+      "One bike in your garage",
+      "All service reminders by distance, hours or time",
+      "Measurements you enter take priority",
+      "What is due, with parts, tools and buy links",
+      "Full parts list: Budget, OEM and Upgrade options",
+      "Compatibility check, with the reason why",
+      "Service log for the last 90 days",
+      "Wishlist for parts you want",
+      "Ride sync and support tickets"
+    ],
+    "premium": [
+      "Unlimited bikes for your household",
+      "A rider profile and photo for each bike",
+      "How-to guides: steps, tools and parts per task",
+      "Full service history, never hidden",
+      "Export and share a service record, e.g. to sell"
+    ],
+    "comingSoon": [
+      "Pre-event check: what is due before race day",
+      "Price-drop alerts on your wishlist"
+    ]
+  },
   "activityApps": [
     {
       "id": "strava",

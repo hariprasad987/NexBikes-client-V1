@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/ui/icon/icon";
 
-export type OnboardingStepId = "account" | "bike" | "activity";
+export type OnboardingStepId = "account" | "bike" | "plan" | "activity";
 
 export type SignupStage =
   | "account"
@@ -8,6 +8,7 @@ export type SignupStage =
   | "bike-search"
   | "bike-details"
   | "bike-added"
+  | "plan"
   | "activity-apps"
   | "welcome";
 
@@ -25,7 +26,10 @@ export type BikeOption = {
   material: string;
   model: string;
   name: string;
+  series?: string;
+  trim?: string;
   type: string;
+  wheelSize?: string;
   year: string;
 };
 

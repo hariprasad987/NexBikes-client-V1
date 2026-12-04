@@ -1,9 +1,9 @@
 import { BikeImage } from "@/components/ui/bike-image/bike-image";
+import { Button } from "@/components/ui/button/button";
 import { Icon } from "@/components/ui/icon/icon";
 import { fontClasses } from "@/styles/fonts";
 
 import type { AddBikePayload, BikeOption } from "../../types";
-import { OnboardingActions } from "../onboarding-actions/onboarding-actions";
 import { OnboardingHeader } from "../onboarding-header/onboarding-header";
 
 import styles from "./bike-added-step.module.scss";
@@ -12,29 +12,26 @@ type BikeAddedStepProps = {
   bike: BikeOption;
   details: AddBikePayload | null;
   onContinue: () => void;
-  onPrevious: () => void;
+  onAddAnotherBike: () => void;
 };
 
-function formatPurchaseDate(value: string) {
-  if (!value) return "Not provided";
+export function BikeAddedStep({ bike, details, onContinue, onAddAnotherBike }: BikeAddedStepProps) {
+  const bikeName = `${bike.brand} ${bike.model}`.trim();
 
-  const [year, month, day] = value.split("-");
-
-  return year && month && day ? `${day}/${month}/${year}` : value;
-}
-
-export function BikeAddedStep({ bike, details, onContinue, onPrevious }: BikeAddedStepProps) {
   return (
     <section className={styles.step}>
       <OnboardingHeader
-        description="Your selected bike is ready for personalised maintenance, parts, and recommendations."
+        description="Add your bikes to garage to get lorem ipsum details accurately"
         title="Add Your Bike"
       />
 
       <article className={styles.card}>
         <div className={styles.successBanner}>
           <span className={styles.successIcon}>
-            <Icon name="success-tick" size={28} />
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="14" fill="var(--color-nex-olive)" />
+              <path d="M8.90625 14.6362L12.0881 17.818L19.7244 10.1816" stroke="var(--color-onboarding-tick)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
           <span className={styles.successMessage}>
             <strong>Your bike has been successfully added to the Garage!</strong>
@@ -48,8 +45,7 @@ export function BikeAddedStep({ bike, details, onContinue, onPrevious }: BikeAdd
           </div>
           <div className={styles.details}>
             <div className={styles.identity}>
-              <h2 className={fontClasses.display}>{details?.nickName ?? bike.name}</h2>
-              <p className={styles.model}>{bike.name}</p>
+              <h2 className={fontClasses.display}>{bikeName}</h2>
               <ul className={styles.meta}>
                 <li>
                   <Icon name="bike-meta-type" size={14} /> {bike.type}
@@ -61,23 +57,23 @@ export function BikeAddedStep({ bike, details, onContinue, onPrevious }: BikeAdd
             </div>
             <dl>
               <div>
-                <dt>Serial Number</dt>
-                <dd>{details?.serialNumber || "Not provided"}</dd>
-              </div>
-              <div>
-                <dt>Purchase Date</dt>
-                <dd>{formatPurchaseDate(details?.purchaseDate ?? "")}</dd>
-              </div>
-              <div>
                 <dt>Model Year</dt>
                 <dd>{details?.selectedYear ?? bike.year}</dd>
               </div>
+              <div><dt>Series</dt><dd>{bike.series || "—"}</dd></div>
+              <div><dt>Frame size</dt><dd>{bike.frameSize}</dd></div>
+              <div><dt>Wheel size</dt><dd>{bike.wheelSize || "—"}</dd></div>
             </dl>
           </div>
         </div>
       </article>
 
-      <OnboardingActions onContinue={onContinue} onPrevious={onPrevious} />
+      <nav aria-label="Bike added actions" className={styles.actions}>
+        <Button className={styles.addAnother} onClick={onAddAnotherBike} variant="ghost">
+          Add another bike <span className={styles.premiumBadge}>Premium</span>
+        </Button>
+        <Button className={styles.continue} onClick={onContinue}>Continue</Button>
+      </nav>
     </section>
   );
 }

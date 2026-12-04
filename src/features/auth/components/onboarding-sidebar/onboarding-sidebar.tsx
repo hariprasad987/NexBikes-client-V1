@@ -1,23 +1,29 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo/logo";
-import { Icon } from "@/components/ui/icon/icon";
 import { authOnboardingData } from "@/features/auth/data";
 import type { OnboardingStepId } from "@/features/auth/types";
 
 import styles from "./onboarding-sidebar.module.scss";
+import { OnboardingStepIcon } from "./onboarding-step-icon";
 
 type OnboardingSidebarProps = {
   currentStep: OnboardingStepId;
 };
 
 export function OnboardingSidebar({ currentStep }: OnboardingSidebarProps) {
+  const steps: { id: OnboardingStepId; label: string }[] = [
+    ...authOnboardingData.onboardingSteps.slice(0, 2),
+    { id: "plan", label: "Choose Your Plan" },
+    ...authOnboardingData.onboardingSteps.slice(2),
+  ];
+
   return (
     <aside className={styles.sidebar}>
       <Logo href="/signup" inverse size="wide" />
 
       <ol aria-label="Signup progress" className={styles.steps}>
-        {authOnboardingData.onboardingSteps.map((step) => {
+        {steps.map((step) => {
           const isActive = step.id === currentStep;
 
           return (
@@ -26,10 +32,9 @@ export function OnboardingSidebar({ currentStep }: OnboardingSidebarProps) {
               className={`${styles.step} ${isActive ? styles.active : styles.inactive}`}
               key={step.id}
             >
-              <Icon
+              <OnboardingStepIcon
                 className={styles.stepIcon}
-                name={step.icon}
-                size={step.id === "account" ? 52 : 44}
+                id={step.id}
               />
               <span className={styles.stepLabel}>{step.label}</span>
             </li>

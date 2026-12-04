@@ -1,0 +1,5 @@
+.placeholder {
+  // Let the card surface show through the white areas of the fallback artwork.
+  mix-blend-mode: multiply;
+  background: transparent;
+}

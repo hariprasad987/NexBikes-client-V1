@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
+        hostname: "s3.us-southwest-1.idrivee2.com",
+        pathname: "/nexbikes/images/**",
+        protocol: "https",
+      },
+      {
         hostname: "v5.airtableusercontent.com",
         pathname: "/**",
         protocol: "https",

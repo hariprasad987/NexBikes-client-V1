@@ -111,6 +111,12 @@ export const authOnboardingData: AuthOnboardingData = {
   })),
 };
 
+export const authPlanFeatures: {
+  free: string[];
+  premium: string[];
+  comingSoon: string[];
+} = onboardingDataSource.planFeatures;
+
 export const defaultOnboardingBikeId = authOnboardingData.bikes[0]?.id ?? "";
 
 export function getOnboardingBikeById(bikeId: string) {
@@ -227,9 +233,14 @@ function parseCatalogOption(value: unknown): BikeCatalogOption | undefined {
 }
 
 function getPhotoUrl(value: unknown) {
+  if (typeof value === "string" && value.trim()) return value;
+
   if (!Array.isArray(value)) {
     return undefined;
   }
+
+  const photoUrl = value.find((photo): photo is string => typeof photo === "string" && Boolean(photo.trim()));
+  if (photoUrl) return photoUrl;
 
   const photo = value.find(isRecord);
 
@@ -271,10 +282,13 @@ function parseBike(value: unknown): BikeOption | undefined {
     frameSize: typeof value.size === "string" ? value.size : "Not specified",
     id: value.id,
     image: getPhotoUrl(value.photo) ?? "/images/bikes/bike-image-not-available.png",
-    material: "Not specified",
+    material: typeof value.material === "string" ? value.material : "Not specified",
     model: value.modelName,
     name: value.modelName,
-    type: wheelSize ? `${wheelSize} wheel` : "Bicycle",
+    series: typeof value.series === "string" ? value.series : undefined,
+    trim: typeof value.trim === "string" ? value.trim : undefined,
+    type: typeof value.suspensionType === "string" ? value.suspensionType : typeof value.type === "string" ? value.type : wheelSize ? `${wheelSize} wheel` : "Bicycle",
+    wheelSize,
     year: getBikeYear(value.year) || "Not specified",
   };
 }

@@ -2,7 +2,7 @@
   min-width: 0;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: clamp(20rem, 26.5625vw, 31.875rem) minmax(0, 1fr);
+  grid-template-columns: 30.1875rem minmax(0, 1fr);
   background: var(--color-surface);
 }
 
@@ -19,6 +19,16 @@
   margin: auto;
 }
 
+.wideMain {
+  padding-inline: 2rem;
+}
+
+.wideContent {
+  width: min(100%, 84.125rem);
+  margin-inline: 0;
+  margin-block: 0;
+}
+
 @include down("desktop-large") {
   .shell {
     display: block;
@@ -27,6 +37,14 @@
   .main {
     min-height: calc(100svh - 8rem);
     padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 5vw, 3rem);
+  }
+
+  .wideMain {
+    padding-inline: clamp(1rem, 5vw, 3rem);
+  }
+
+  .wideContent {
+    margin-inline: auto;
   }
 }
 

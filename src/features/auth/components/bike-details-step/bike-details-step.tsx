@@ -43,6 +43,15 @@ function isFutureDate(value: string) {
   return !Number.isNaN(selectedDate.getTime()) && selectedDate > today;
 }
 
+function getTodayDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevious, onSkip }: BikeDetailsStepProps) {
   const [nickname, setNickname] = useState("");
   const [serialNumber, setSerialNumber] = useState("");
@@ -60,8 +69,8 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
 
   function handleAddBike() {
     const nextErrors = {
-      nickname: !nickname.trim(),
-      purchaseDate: !purchaseDate || isFutureDate(purchaseDate),
+      nickname: false,
+      purchaseDate: Boolean(purchaseDate) && isFutureDate(purchaseDate),
       selectedYear: !selectedYear,
     };
 
@@ -71,8 +80,8 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
 
     onAddBike({
       bikeId: bike.id,
-      nickName: nickname.trim(),
-      purchaseDate,
+      nickName: nickname.trim() || `${bike.brand} ${bike.model}`.trim(),
+      purchaseDate: purchaseDate || getTodayDate(),
       selectedYear,
       serialNumber: serialNumber.trim(),
     });
@@ -81,7 +90,7 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
   return (
     <section className={styles.step}>
       <OnboardingHeader
-        description="Add this bike to your garage for personalised maintenance, parts, and recommendations."
+        description="Add your bike to your garage to keep its details organised and access them whenever you need."
         title="Add Your Bike"
       />
 
@@ -92,14 +101,13 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
             id="bike-nickname"
             info="Used as the friendly name for this bike throughout your garage."
             invalid={errors.nickname}
-            label="Bike Nickname *"
+            label="Bike Nickname (Optional)"
             name="nickname"
             onChange={(event) => {
               setNickname(event.target.value);
               setErrors((current) => ({ ...current, nickname: false }));
             }}
-            placeholder="e.g., Mel's bike"
-            required
+            placeholder="e.g., Mel’s bike"
             value={nickname}
           />
           <TextField
@@ -118,7 +126,7 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
             id="purchase-date"
             info="Choose the date you purchased this bike. We use it to plan relevant maintenance reminders."
             invalid={errors.purchaseDate}
-            label="Date of Purchase *"
+            label="Bike Date of Purchase (Optional)"
             name="purchaseDate"
             onValueChange={(value) => {
               setPurchaseDate(value);
@@ -143,6 +151,13 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
         </form>
 
         <article className={styles.bikeSummary}>
+          <div className={styles.summaryDetails}>
+            <h2 className={fontClasses.display}>{bike.brand} {bike.model}</h2>
+            <ul className={styles.meta}>
+              <li><Icon name="bike-meta-type" size={14} /> {bike.type}</li>
+              <li><Icon name="bike-meta-material" size={16} /> {bike.material}</li>
+            </ul>
+          </div>
           <div className={styles.imageFrame}>
             <BikeImage
               alt={bike.name}
@@ -152,15 +167,12 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
               src={bike.image}
             />
           </div>
-          <div className={styles.summaryDetails}>
-            <h2 className={fontClasses.display}>{bike.name}</h2>
-            <ul className={styles.meta}>
-              <li><Icon name="bike-meta-brand" size={22} /> {bike.brand}</li>
-              <li><Icon name="bike-meta-year" size={12} /> {bike.year}</li>
-              <li><Icon name="bike-meta-type" size={14} /> {bike.type}</li>
-              <li><Icon name="bike-meta-material" size={12} /> {bike.material}</li>
-            </ul>
-          </div>
+          <dl className={styles.specifications}>
+            <div><dt>Model Year</dt><dd>{selectedYear || bike.year}</dd></div>
+            <div><dt>Series</dt><dd>{bike.series || "—"}</dd></div>
+            <div><dt>Frame size</dt><dd>{bike.frameSize}</dd></div>
+            <div><dt>Wheel size</dt><dd>{bike.wheelSize || "—"}</dd></div>
+          </dl>
         </article>
       </div>
 
@@ -169,7 +181,7 @@ export function BikeDetailsStep({ bike, isSubmitting = false, onAddBike, onPrevi
         onContinue={handleAddBike}
         onPrevious={onPrevious}
         onSkip={onSkip}
-        primaryLabel="Add Selected Bike to Garage"
+        primaryLabel="Add Bike to Garage"
       />
     </section>
   );

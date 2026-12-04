@@ -30,6 +30,10 @@ Use for all normal UI elements.
 
 ## Approved palette
 
+The supplied notification reference adds toast error `#D65445` and toast success `#56B72F`, used only for shared notification surfaces and icons.
+
+The supplied onboarding confirmation tick uses `#F6F8F1` on the approved Nex Olive circle.
+
 | Name | Value | Intended use |
 | --- | --- | --- |
 | Nex Deep End | `#0F2C2D` | Headings, login/signup buttons |
@@ -50,7 +54,7 @@ The approved auth compositions include a small set of exact artwork values in ad
 
 The approved signup onboarding sidebar uses a `314.6deg` gradient from auth reset panel teal at `13.2%` to dashboard deep teal at `66.57%`. Its current step uses the supplied Nex Lime outlined icon artwork; non-current steps use the same artwork in a subdued disabled treatment.
 
-Signup onboarding controls use the supplied compact `0 2px 4px` soft shadow, while the selected-bike details and bike-added confirmation cards use the supplied `0 4px 4px` panel shadow. The emphasized activity-app card uses its supplied `0 4px 8px` soft shadow. Selected bike options use the approved 4% Nex Lime surface with a Nex Olive outline; the bike-added success banner uses the approved 14% Nex Lime surface; unselected bike results keep their text outside the bordered image frame.
+Signup onboarding controls use the supplied compact `0 2px 4px` soft shadow, while the selected-bike details and bike-added confirmation cards use the supplied `0 4px 4px` panel shadow. The emphasized activity-app card uses its supplied `0 4px 8px` soft shadow. The updated bike listing uses one bordered card around the brand, model, image, and four specifications; selected cards use a Nex Olive outline. The bike-added success banner uses the approved 14% Nex Lime surface.
 
 ### Supplied Garage composition colors
 

@@ -3,6 +3,8 @@
 import Image, { type ImageProps } from "next/image";
 import { useState } from "react";
 
+import styles from "./bike-image.module.scss";
+
 const IMAGE_NOT_AVAILABLE = "/images/bikes/bike-image-not-available.png";
 const IMAGE_UNABLE_TO_LOAD = "/images/bikes/bike-image-unable-to-load.png";
 
@@ -15,7 +17,7 @@ type BikeImageContentProps = Omit<BikeImageProps, "src"> & {
   initialSource: ImageProps["src"];
 };
 
-function BikeImageContent({ alt, initialSource, ...props }: BikeImageContentProps) {
+function BikeImageContent({ alt, className, initialSource, ...props }: BikeImageContentProps) {
   const [source, setSource] = useState(initialSource);
   const imageFailedToLoad = source === IMAGE_UNABLE_TO_LOAD;
   const imageIsUnavailable = source === IMAGE_NOT_AVAILABLE;
@@ -23,6 +25,7 @@ function BikeImageContent({ alt, initialSource, ...props }: BikeImageContentProp
   return (
     <Image
       {...props}
+      className={[className, imageFailedToLoad || imageIsUnavailable ? styles.placeholder : ""].filter(Boolean).join(" ") || undefined}
       alt={
         imageFailedToLoad
           ? "Bike image could not load"

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button/button";
 import { Icon } from "@/components/ui/icon/icon";
 import { SearchableSelectField } from "@/components/ui/searchable-select-field/searchable-select-field";
 import { useToast } from "@/components/ui/toast-provider/toast-provider";
+import { fontClasses } from "@/styles/fonts";
 
 import {
   getBikeBrands,
@@ -72,11 +73,15 @@ function usePaginatedCatalog<T extends BikeCatalogOption>(
   const requestId = useRef(0);
 
   useEffect(() => {
-    setItems([]);
-    setDependencyItems([]);
-    setPage(1);
-    setHasMore(false);
-    setSearch("");
+    const timeout = window.setTimeout(() => {
+      setItems([]);
+      setDependencyItems([]);
+      setPage(1);
+      setHasMore(false);
+      setSearch("");
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
   }, [dependencyKey]);
 
   useEffect(() => {
@@ -186,6 +191,10 @@ function BikeResultCard({ bike, isSelected, onSelectBike }: BikeResultCardProps)
       role="radio"
       type="button"
     >
+      <span className={styles.bikeIdentity}>
+        <strong className={`${styles.bikeBrand} ${fontClasses.display}`}>{bike.brand}</strong>
+        <span className={styles.bikeModel}>{bike.model}</span>
+      </span>
       <span className={styles.imageFrame}>
         <BikeImage
           alt={bike.name}
@@ -195,11 +204,11 @@ function BikeResultCard({ bike, isSelected, onSelectBike }: BikeResultCardProps)
           width={1200}
         />
       </span>
-      <span className={styles.bikeDetails}>
-        <strong className={isSelected ? styles.selectedName : ""}>{bike.name}</strong>
-        <span className={styles.meta}>
-          {bike.brand} <span aria-hidden="true">|</span> {bike.year}
-        </span>
+      <span className={styles.bikeSpecifications}>
+        <span><span>Model Year</span><strong>{bike.year}</strong></span>
+        <span><span>Series</span><strong title={bike.series}>{bike.series || "—"}</strong></span>
+        <span><span>Frame size</span><strong>{bike.frameSize}</strong></span>
+        <span><span>Wheel size</span><strong>{bike.wheelSize || "—"}</strong></span>
       </span>
     </button>
   );
@@ -222,6 +231,7 @@ export function BikeSearchStep({
   const [selectedYear, setSelectedYear] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [bikes, setBikes] = useState<BikeOption[]>([]);
+  const [bikeTotal, setBikeTotal] = useState(0);
   const [bikePage, setBikePage] = useState(1);
   const [bikeHasMore, setBikeHasMore] = useState(false);
   const [isLoadingBikes, setIsLoadingBikes] = useState(true);
@@ -298,28 +308,32 @@ export function BikeSearchStep({
       return;
     }
 
-    if ((selectedBrandId || selectedBrandName) && !selectedBrandOption) {
-      setSelectedBrandId("");
-      setSelectedBrandName("");
-    }
+    const timeout = window.setTimeout(() => {
+      if ((selectedBrandId || selectedBrandName) && !selectedBrandOption) {
+        setSelectedBrandId("");
+        setSelectedBrandName("");
+      }
 
-    if ((selectedSeriesId || selectedSeriesName) && !selectedSeriesOption) {
-      setSelectedSeriesId("");
-      setSelectedSeriesName("");
-    }
+      if ((selectedSeriesId || selectedSeriesName) && !selectedSeriesOption) {
+        setSelectedSeriesId("");
+        setSelectedSeriesName("");
+      }
 
-    if ((selectedModelId || selectedModelName) && !selectedModelOption) {
-      setSelectedModelId("");
-      setSelectedModelName("");
-    }
+      if ((selectedModelId || selectedModelName) && !selectedModelOption) {
+        setSelectedModelId("");
+        setSelectedModelName("");
+      }
 
-    if (selectedYear && !selectedYearOption) {
-      setSelectedYear("");
-    }
+      if (selectedYear && !selectedYearOption) {
+        setSelectedYear("");
+      }
 
-    if (selectedSize && !selectedSizeOption) {
-      setSelectedSize("");
-    }
+      if (selectedSize && !selectedSizeOption) {
+        setSelectedSize("");
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
   }, [
     areBikeFilterCatalogsReady,
     hasInvalidBikeFilterSelection,
@@ -357,13 +371,21 @@ export function BikeSearchStep({
     sizes: sizeCatalog.dependencyItems,
     years: yearCatalog.dependencyItems,
   });
-  bikeCatalogOptionsRef.current = {
-    brands: brandCatalog.dependencyItems,
-    models: modelCatalog.dependencyItems,
-    series: seriesCatalog.dependencyItems,
-    sizes: sizeCatalog.dependencyItems,
-    years: yearCatalog.dependencyItems,
-  };
+  useEffect(() => {
+    bikeCatalogOptionsRef.current = {
+      brands: brandCatalog.dependencyItems,
+      models: modelCatalog.dependencyItems,
+      series: seriesCatalog.dependencyItems,
+      sizes: sizeCatalog.dependencyItems,
+      years: yearCatalog.dependencyItems,
+    };
+  }, [
+    brandCatalog.dependencyItems,
+    modelCatalog.dependencyItems,
+    seriesCatalog.dependencyItems,
+    sizeCatalog.dependencyItems,
+    yearCatalog.dependencyItems,
+  ]);
 
   const loadBikePage = useCallback(
     (page: number) => getBikes({
@@ -390,6 +412,7 @@ export function BikeSearchStep({
     const requestFrame = window.setTimeout(() => {
       setIsLoadingBikes(true);
       setBikes([]);
+      setBikeTotal(0);
       setBikePage(1);
       setBikeHasMore(false);
 
@@ -398,6 +421,7 @@ export function BikeSearchStep({
           if (cancelled || nextRequestId !== bikeRequestId.current) return;
 
           setBikes(result.items);
+          setBikeTotal(result.pagination.total);
           setBikePage(result.pagination.page);
           setBikeHasMore(result.pagination.page < result.pagination.totalPages);
           const resultBrand = findCatalogOption(bikeCatalogOptionsRef.current.brands, result.filters.brandId);
@@ -446,6 +470,7 @@ export function BikeSearchStep({
       if (currentRequestId !== bikeRequestId.current) return;
 
       setBikes((current) => mergeCatalogItems(current, result.items));
+      setBikeTotal(result.pagination.total);
       setBikePage(result.pagination.page);
       setBikeHasMore(result.pagination.page < result.pagination.totalPages);
     } catch {
@@ -517,7 +542,7 @@ export function BikeSearchStep({
   return (
     <section className={styles.step}>
       <OnboardingHeader
-        description="Add your bikes to your garage so we can provide accurate maintenance, parts and recommendations."
+        description="Add your bikes to garage to get lorem ipsum details accurately"
         title="Add Your Bike"
       />
 
@@ -632,6 +657,7 @@ export function BikeSearchStep({
           <span className={styles.loadingAnnouncement}>
             {isLoadingBikes ? "Loading matching bikes" : `${bikes.length} matching bikes loaded`}
           </span>
+          {bikes.length > 0 && <h2 className={styles.resultsHeading}>{bikeTotal || bikes.length} bikes found</h2>}
           <div className={styles.bikeGrid} role={isLoadingBikes ? undefined : "radiogroup"}>
             {isLoadingBikes && bikes.length === 0
               ? Array.from({ length: 6 }, (_, index) => <BikeSkeleton key={index} />)
@@ -644,7 +670,16 @@ export function BikeSearchStep({
                 />
               ))}
           </div>
-          {!isLoadingBikes && bikes.length === 0 && <p className={styles.emptyResults}>No bikes match these filters.</p>}
+          {!isLoadingBikes && bikes.length === 0 && (
+            selectedBrandId || selectedBrandName ? (
+              <p className={styles.emptyResults}>No bikes match these filters.</p>
+            ) : (
+              <div className={styles.findBikePrompt}>
+                <strong>Find your bike</strong>
+                <p>Choose a brand, series and model to see matching bikes.<br />Choose your bike from the list.</p>
+              </div>
+            )
+          )}
           {bikeHasMore && (
             <div aria-label="Loading more bikes" className={styles.listLoader} ref={bikeLoaderRef} role="status">
               <span aria-hidden="true" />

@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/logo/logo";
 import { Button } from "@/components/ui/button/button";
 import { Icon } from "@/components/ui/icon/icon";
 import { TextField } from "@/components/ui/text-field/text-field";
+import { useToast } from "@/components/ui/toast-provider/toast-provider";
 import { AuthApiError, resetPassword } from "@/lib/auth/auth-client";
 import { fontClasses } from "@/styles/fonts";
 
@@ -34,15 +35,17 @@ function validatePassword(password: string, confirmation: string) {
 
 export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const router = useRouter();
+  const { showToast } = useToast();
   const redirectTimer = useRef<number | null>(null);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
-  const [errorMessage, setErrorMessage] = useState<string | null>(
-    token ? null : "This password reset link is invalid or missing its token.",
-  );
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [isComplete, setIsComplete] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [invalidFields, setInvalidFields] = useState<ReadonlySet<ResetPasswordField>>(new Set());
+
+  useEffect(() => {
+    if (!token) showToast({ message: "This password reset link is invalid or missing its token.", tone: "error" });
+  }, [showToast, token]);
 
   useEffect(() => {
     return () => {
@@ -51,23 +54,21 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   }, []);
 
   useEffect(() => {
-    if (!successMessage) return;
+    if (!isComplete) return;
 
     redirectTimer.current = window.setTimeout(() => router.replace("/login"), 3_000);
 
     return () => {
       if (redirectTimer.current) window.clearTimeout(redirectTimer.current);
     };
-  }, [router, successMessage]);
+  }, [router, isComplete]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setErrorMessage(null);
-    setSuccessMessage(null);
     setInvalidFields(new Set());
 
     if (!token) {
-      setErrorMessage("This password reset link is invalid or missing its token.");
+      showToast({ message: "This password reset link is invalid or missing its token.", tone: "error" });
       return;
     }
 
@@ -85,27 +86,25 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
     if (validationMessage) {
       setInvalidFields(nextInvalidFields);
-      setErrorMessage(validationMessage);
+      showToast({ message: validationMessage, tone: "error" });
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const response = await resetPassword(token, password);
-      setSuccessMessage(response.message ?? "Password has been reset successfully.");
+      await resetPassword(token, password);
+      setIsComplete(true);
+      showToast({ message: "Password reset Successfully redirecting back to login", tone: "success", duration: 3000 });
     } catch (error) {
-      setErrorMessage(
-        error instanceof AuthApiError
-          ? error.message
-          : "Unable to reset your password right now. Please try again.",
-      );
+      showToast({
+        message: error instanceof AuthApiError ? error.message : "Error in resetting password please try again",
+        tone: "error",
+      });
     } finally {
       setIsSubmitting(false);
     }
   }
-
-  const isComplete = Boolean(successMessage);
 
   return (
     <form className={styles.form} noValidate onSubmit={handleSubmit}>
@@ -163,17 +162,6 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           value={confirmation}
         />
       </div>
-
-      {errorMessage && (
-        <p aria-live="polite" className={styles.error} role="alert">
-          {errorMessage}
-        </p>
-      )}
-      {successMessage && (
-        <p aria-live="polite" className={styles.success} role="status">
-          {successMessage} Redirecting to login...
-        </p>
-      )}
 
       <div className={styles.actions}>
         <Button

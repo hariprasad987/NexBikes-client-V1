@@ -1,5 +1,5 @@
 .step {
-  width: min(100%, 55.875rem);
+  width: min(100%, 46.875rem);
   display: grid;
   gap: 3.375rem;
   margin-inline: auto;
@@ -7,10 +7,10 @@
 
 .card {
   min-width: 0;
-  min-height: 26.9375rem;
+  min-height: 21.125rem;
   display: grid;
   align-content: start;
-  gap: 2.125rem;
+  gap: 1.5rem;
   padding: 2.125rem;
   border-radius: 0.75rem;
   background: var(--color-surface);
@@ -64,25 +64,29 @@
 .summary {
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(20rem, 27.625rem) minmax(25rem, 37.5rem);
+  grid-template-columns: minmax(0, 17.125rem) minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
 }
 
 .imageFrame {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
-  min-height: 11.9375rem;
-  padding: 1.625rem;
+  width: 100%;
+  aspect-ratio: 274 / 176;
   overflow: hidden;
   border-radius: 0.75rem;
-  box-shadow: inset 0 0 0 1px var(--color-border);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-auth-onboarding-card);
 }
 
 .imageFrame img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0.75rem;
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 1.5rem);
   display: block;
   object-fit: contain;
   object-position: center;
@@ -90,16 +94,14 @@
 
 .details {
   min-width: 0;
-  min-height: 11rem;
+  min-height: 0;
   align-self: center;
 }
 
 .identity {
   min-width: 0;
   display: grid;
-  gap: 0.875rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border);
+  gap: 0.5rem;
 }
 
 .details h2 {
@@ -108,15 +110,8 @@
   font-size: var(--text-display-bike);
   font-weight: var(--weight-semibold);
   line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.model {
-  margin: 0;
-  color: var(--color-heading);
-  font-size: var(--text-ui-body);
-  font-weight: var(--weight-medium);
-  line-height: 1.1875;
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .meta {
@@ -145,16 +140,23 @@
 .details dl {
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  gap: 1rem;
+  gap: 0;
   min-height: 3.125rem;
   margin: 0.9375rem 0 0;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .details dl > div + div {
   border-left: 1px solid var(--color-border);
-  padding-left: 1rem;
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.details dl > div {
+  min-width: 0;
 }
 
 .details dt {
@@ -164,13 +166,52 @@
 }
 
 .details dd {
-  margin: 0.875rem 0 0;
+  overflow-wrap: anywhere;
+  margin: 0.375rem 0 0;
   color: var(--color-heading);
   font-size: var(--text-ui-body);
   line-height: 1.1875;
 }
 
-@include down("wide") {
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.addAnother.addAnother,
+.continue.continue {
+  min-height: 3.25rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-auth-onboarding-control);
+  font-size: var(--text-ui-body);
+}
+
+.addAnother.addAnother {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1.5rem;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.continue.continue {
+  min-width: 10.875rem;
+  background: var(--color-primary);
+}
+
+.premiumBadge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-heading);
+  color: var(--color-white);
+  font-size: var(--text-ui-micro);
+}
+
+@include down("desktop") {
   .card {
     min-height: 0;
   }

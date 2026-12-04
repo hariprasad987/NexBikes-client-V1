@@ -20,6 +20,7 @@ import { BikeDetailsStep } from "../bike-details-step/bike-details-step";
 import { BikeSearchStep } from "../bike-search-step/bike-search-step";
 import { CreateAccountStep } from "../create-account-step/create-account-step";
 import { OnboardingShell } from "../onboarding-shell/onboarding-shell";
+import { ChoosePlanStep } from "../choose-plan-step/choose-plan-step";
 import { VerifyOtpStep } from "../verify-otp-step/verify-otp-step";
 import { WelcomeStep } from "../welcome-step/welcome-step";
 
@@ -30,6 +31,10 @@ function getProgressStep(stage: SignupStage): OnboardingStepId {
 
   if (stage === "activity-apps") {
     return "activity";
+  }
+
+  if (stage === "plan") {
+    return "plan";
   }
 
   return "bike";
@@ -50,7 +55,6 @@ export function SignupFlow({
   const { showToast } = useToast();
   const [stage, setStage] = useState<SignupStage>(initialStage);
   const [selectedBike, setSelectedBike] = useState<BikeOption | null>(null);
-  const [bikeWasAdded, setBikeWasAdded] = useState(false);
   const [savedBikeDetails, setSavedBikeDetails] = useState<AddBikePayload | null>(null);
   const [connectedApps, setConnectedApps] = useState<Set<ActivityApp["id"]>>(new Set());
   const [isCompleting, setIsCompleting] = useState(false);
@@ -77,7 +81,6 @@ export function SignupFlow({
 
       showToast({ message: response.message, tone: "success" });
       setSavedBikeDetails(payload);
-      setBikeWasAdded(true);
       setStage("bike-added");
     } catch (error) {
       showToast({
@@ -153,7 +156,7 @@ export function SignupFlow({
   const progressStep = getProgressStep(stage);
 
   return (
-    <OnboardingShell currentStep={progressStep}>
+    <OnboardingShell currentStep={progressStep} wide={stage === "bike-search"}>
       {stage === "account" && (
         <CreateAccountStep onRegistrationRequested={showOtpStep} />
       )}
@@ -181,8 +184,7 @@ export function SignupFlow({
           onPrevious={initialStage === "account" ? () => setStage("account") : undefined}
           onSelectBike={setSelectedBike}
           onSkip={() => {
-            setBikeWasAdded(false);
-            setStage("activity-apps");
+            setStage("plan");
           }}
           selectedBikeId={selectedBike?.id ?? ""}
         />
@@ -195,8 +197,7 @@ export function SignupFlow({
           onAddBike={(payload) => void addSelectedBike(payload)}
           onPrevious={showBikeSearch}
           onSkip={() => {
-            setBikeWasAdded(false);
-            setStage("activity-apps");
+            setStage("plan");
           }}
         />
       )}
@@ -205,8 +206,14 @@ export function SignupFlow({
         <BikeAddedStep
           bike={selectedBike}
           details={savedBikeDetails}
-          onContinue={() => setStage("activity-apps")}
-          onPrevious={() => setStage("bike-details")}
+          onContinue={() => setStage("plan")}
+          onAddAnotherBike={() => showToast({ message: "Adding another bike requires Premium.", tone: "info" })}
+        />
+      )}
+
+      {stage === "plan" && (
+        <ChoosePlanStep
+          onContinueFree={() => setStage("activity-apps")}
         />
       )}
 
@@ -216,7 +223,7 @@ export function SignupFlow({
           connectedApps={connectedApps}
           isSubmitting={isCompleting}
           onContinue={() => void finishOnboarding()}
-          onPrevious={() => setStage(bikeWasAdded ? "bike-added" : "bike-search")}
+          onPrevious={() => setStage("plan")}
           onSkip={() => void finishOnboarding()}
           onToggleApp={toggleActivityApp}
         />

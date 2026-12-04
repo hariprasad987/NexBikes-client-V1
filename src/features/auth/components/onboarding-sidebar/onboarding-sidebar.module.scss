@@ -1,20 +1,23 @@
 .sidebar {
   position: sticky;
-  top: 0;
-  width: 100%;
+  top: 1.5rem;
+  width: calc(100% - 3rem);
   min-width: 0;
-  min-height: 100svh;
+  min-height: calc(100svh - 3rem);
+  margin: 1.5rem;
   align-self: start;
   display: flex;
   flex-direction: column;
-  padding: clamp(4rem, 12vh, 8.0625rem) clamp(2.5rem, 6.8vw, 8.1875rem) clamp(3rem, 9vh, 7.875rem);
+  padding: clamp(3rem, 12vh, 8rem) 5.875rem 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
   background: var(--background-auth-onboarding-sidebar);
   color: var(--color-white);
 }
 
 .steps {
   display: grid;
-  gap: 2.75rem;
+  gap: 2.125rem;
   margin: auto 0;
   padding: 4rem 0;
   list-style: none;
@@ -23,11 +26,11 @@
 .step {
   min-width: 0;
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
+  grid-template-columns: 2.75rem minmax(0, 1fr);
   align-items: center;
   gap: 0.875rem;
-  color: var(--color-white);
-  font-size: 1.125rem;
+  color: var(--color-medium-grey);
+  font-size: 1rem;
   font-weight: var(--weight-regular);
   line-height: 1.25;
   transition: opacity 160ms ease;
@@ -35,7 +38,9 @@
 
 .stepIcon {
   justify-self: center;
-  color: var(--color-accent);
+  width: 2.75rem;
+  height: 2.5rem;
+  color: inherit;
   overflow: visible;
 }
 
@@ -45,6 +50,7 @@
 
 .active {
   font-weight: var(--weight-medium);
+  color: var(--color-nex-lime);
   opacity: 1;
 }
 
@@ -53,7 +59,8 @@
 }
 
 .inactive {
-  opacity: 0.34;
+  color: var(--color-medium-grey);
+  opacity: 1;
 }
 
 .loginPrompt {
@@ -71,16 +78,21 @@
 @include down("desktop-large") {
   .sidebar {
     position: relative;
+    top: auto;
+    width: 100%;
     min-height: 0;
+    margin: 0;
+    border-radius: 0;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 2rem;
     padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
   }
 
   .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
