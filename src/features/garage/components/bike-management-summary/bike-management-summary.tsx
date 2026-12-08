@@ -1,13 +1,13 @@
 import { BikeImage } from "@/components/ui/bike-image/bike-image";
 import { ButtonLink } from "@/components/ui/button/button";
 import { Card } from "@/components/ui/card/card";
-import { SelectField } from "@/components/ui/select-field/select-field";
+import { ProgressBar } from "@/components/ui/progress-bar/progress-bar";
 import type { ManagedBike } from "@/features/garage/types";
 import { fontClasses } from "@/styles/fonts";
 
 import styles from "./bike-management-summary.module.scss";
 
-const bikeSelectorSizes = "(max-width: 480px) 3.5rem, 3.875rem";
+
 
 export function BikeManagementSummary({ bike }: { bike: ManagedBike }) {
   return (
@@ -18,24 +18,7 @@ export function BikeManagementSummary({ bike }: { bike: ManagedBike }) {
           <p>Find the best upgrade for your bike and improve performance, comfort and style</p>
         </div>
 
-        <SelectField
-          className={styles.bikeSelector}
-          label="Bike to manage"
-          labelHidden
-          leadingIcon={(
-            <span className={styles.selectorImage}>
-              <BikeImage alt="" fill sizes={bikeSelectorSizes} src={bike.image} />
-            </span>
-          )}
-          options={[{ label: `${bike.name} · ${bike.model}`, value: bike.id }]}
-          selectedContent={(
-            <span className={styles.selectorText}>
-              <strong>{bike.name}</strong>
-              <span>{bike.model}</span>
-            </span>
-          )}
-          value={bike.id}
-        />
+        <ButtonLink href="/garage" variant="secondary">Change bike</ButtonLink>
       </header>
 
       <div className={styles.bikePanel}>
@@ -65,7 +48,7 @@ export function BikeManagementSummary({ bike }: { bike: ManagedBike }) {
                 <dd>{bike.year}</dd>
               </div>
               <div>
-                <dt>Groupset</dt>
+                <dt>Purchase Date</dt>
                 <dd>{bike.groupset}</dd>
               </div>
             </dl>
@@ -75,25 +58,7 @@ export function BikeManagementSummary({ bike }: { bike: ManagedBike }) {
         <div className={styles.statsPanel}>
           <div className={styles.stats}>
             <div className={`${styles.stat} ${styles.healthStat}`}>
-              <div aria-label={`Bike health: ${bike.health}%`} className={styles.healthRing} role="img">
-                <svg aria-hidden="true" className={styles.healthRingGraphic} viewBox="0 0 75 75">
-                  <circle className={styles.healthRingTrack} cx="37.5" cy="37.5" r="35" />
-                  <circle
-                    className={styles.healthRingValue}
-                    cx="37.5"
-                    cy="37.5"
-                    pathLength="100"
-                    r="35"
-                    strokeDasharray={`${bike.health} 100`}
-                    transform="rotate(-90 37.5 37.5)"
-                  />
-                </svg>
-                <strong className={fontClasses.display}>{bike.health}%</strong>
-              </div>
-              <div>
-                <span>Bike Health</span>
-                <strong>{bike.healthStatus}</strong>
-              </div>
+              <div className={styles.healthSummary}><span>Bike Health</span><ProgressBar label="Bike health" value={Math.max(0,bike.health)}/><strong className={fontClasses.display}>{bike.health < 0 ? "N/A" : `${bike.health}%`}</strong><span>{bike.healthStatus}</span></div>
             </div>
 
             <div className={styles.stat}>

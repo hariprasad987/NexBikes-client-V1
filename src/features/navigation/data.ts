@@ -27,6 +27,16 @@ export const featureDestinations: Record<string, FeatureDestination> = {
     icon: "service",
     title: "Maintenance",
   },
+  "ride-logs": {
+    description: "Review the rides recorded for your bikes.",
+    icon: "activity",
+    title: "Ride Logs",
+  },
+  wishlist: {
+    description: "Review the bike parts saved to your wishlist.",
+    icon: "parts",
+    title: "Wishlist",
+  },
   community: {
     description: "Browse technical discussions and ask the NexBikes rider community for help.",
     icon: "users",
@@ -40,6 +50,6 @@ export const featureDestinations: Record<string, FeatureDestination> = {
   help: {
     description: "Find answers, maintenance guidance, and ways to contact NexBikes support.",
     icon: "headphones",
-    title: "Help Center",
+    title: "Support Center",
   },
 };

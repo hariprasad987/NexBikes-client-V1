@@ -1,0 +1,169 @@
+.backdrop {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+
+.backdropOpen { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+.menuViewport { position: fixed; z-index: 71; inset: 0 3.53125rem 0 0; overflow: hidden; pointer-events: none; }
+
+.wheel {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -15.625rem;
+  width: 31.25rem;
+  height: 31.25rem;
+  color: var(--color-white);
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-180deg);
+  transform-origin: center;
+  transition: transform 520ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 520ms;
+}
+
+.wheelOpen {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) rotate(0);
+  transition-delay: 0s;
+}
+
+.sectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.centerDisc {
+  fill: var(--color-dashboard-deep);
+  stroke: var(--color-white);
+  stroke-width: 1.5;
+}
+
+.sectors path:not(.centerDisc) {
+  fill: var(--color-dashboard-quick-surface);
+  stroke: var(--color-white);
+  stroke-width: 1.5;
+  transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+}
+
+.sectors path:not(.centerDisc):hover,
+.wheel:has(.top:is(:hover, :focus-visible)) .sectorTop,
+.wheel:has(.middle:is(:hover, :focus-visible)) .sectorMiddle,
+.wheel:has(.bottom:is(:hover, :focus-visible)) .sectorBottom {
+  fill: var(--color-dashboard-quick-hover);
+  stroke: var(--color-dashboard-logo-mark);
+  stroke-width: 4;
+}
+
+.action {
+  position: absolute;
+  z-index: 3;
+  width: 9rem;
+  min-height: 5rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .75rem;
+  color: var(--color-white);
+  font-size: 1.125rem;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.action:hover { color: var(--color-white); }
+.action:focus-visible { outline: 3px solid var(--color-dashboard-logo-mark); border-radius: .75rem; }
+.top { top: 12%; left: 12%; }
+.middle { top: 50%; left: 0; width: 8rem; transform: translateY(-50%); }
+.bottom { bottom: 11%; left: 18%; }
+
+.menuIcon { display: block; width: 1.5rem; height: 1.5rem; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+.menuIcon.bike { width: 2.4375rem; mask-image: url("/images/dashboard/icons/stat-bike.svg"); }
+.menuIcon.ride { mask-image: url("/images/dashboard/icons/stat-ride.svg"); transform: scale(1.18); }
+.menuIcon.tools { mask-image: url("/images/dashboard/icons/stat-tools.svg"); }
+
+.toggle {
+  position: fixed;
+  z-index: 72;
+  top: 50%;
+  right: 1.5rem;
+  width: 4.0625rem;
+  height: 4.0625rem;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--color-dashboard-action);
+  color: var(--color-white);
+  cursor: pointer;
+  transform: translateY(-50%);
+  isolation: isolate;
+}
+.toggle:hover { box-shadow: var(--shadow-dashboard-stat-hover); }
+.toggle:focus-visible { outline: 3px solid var(--color-dashboard-logo-mark); outline-offset: 3px; }
+.toggle::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  content: "";
+  transform: rotate(-180deg) scale(0);
+  transition: transform 520ms cubic-bezier(.2,.8,.2,1);
+}
+.toggle svg { position: absolute; transition: transform 520ms cubic-bezier(.2,.8,.2,1), opacity 520ms ease; }
+.plus { transform: rotate(0) scale(1); opacity: 1; }
+.close { color: var(--color-dashboard-logo-mark); transform: rotate(-180deg) scale(.5); opacity: 0; }
+.toggleOpen::before { transform: rotate(0) scale(1); }
+.toggleOpen .plus { transform: rotate(180deg) scale(.5); opacity: 0; }
+.toggleOpen .close { transform: rotate(0) scale(1); opacity: 1; }
+
+@include short("laptop-short") {
+  .wheel { width: min(31.25rem, 95svh); height: min(31.25rem, 95svh); right: calc(-.5 * min(31.25rem, 95svh)); }
+  .action { width: 9rem; min-height: 5rem; gap: .5rem; font-size: 1.125rem; }
+}
+
+@include down("desktop-small") {
+  .menuViewport { inset: 0; }
+  .wheel {
+    top: auto;
+    right: 1rem;
+    bottom: calc(10.5rem + env(safe-area-inset-bottom));
+    width: min(18rem, calc(100vw - 2rem));
+    height: auto;
+    max-height: calc(100svh - 11rem - env(safe-area-inset-bottom));
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-dashboard-quick-surface);
+    display: grid;
+    gap: .25rem;
+    overflow-y: auto;
+    padding: .75rem;
+    transform: translateY(1rem) scale(.92);
+    transform-origin: bottom right;
+  }
+  .wheelOpen { transform: none; }
+  .sectors { display: none; }
+  .action { position: static; width: 100%; min-height: 3.5rem; display: flex; align-items: center; justify-content: flex-start; gap: .875rem; padding: .5rem .75rem; font-size: var(--text-ui-body); text-align: left; white-space: normal; border-radius: .5rem; transform: none; }
+  .action:hover,.action:focus-visible { background: var(--color-dashboard-quick-hover); }
+  .menuIcon { width: 1.5rem; height: 1.5rem; }
+  .menuIcon.bike { width: 2.4375rem; }
+  .toggle,.toggleOpen { top: auto; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); width: 3.5rem; height: 3.5rem; transform: none; }
+  .toggle .plus { width: 1.75rem; height: 1.75rem; }
+  .toggle .close { width: 1.5rem; height: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,.wheel,.toggle::before,.toggle svg,.sectors path { transition: none; }
+}

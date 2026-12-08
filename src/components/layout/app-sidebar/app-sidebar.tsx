@@ -17,27 +17,23 @@ const navigation: Array<{
   width: number;
 }> = [
   { label: "Dashboard", icon: "sidebar-dashboard", href: "/dashboard", width: 22, height: 22 },
-  { label: "Garage", icon: "sidebar-garage", href: "/garage", width: 22, height: 21 },
-  { label: "Parts Finder", icon: "sidebar-search", href: "/parts-finder", width: 20, height: 20 },
-  { label: "Service History", icon: "sidebar-history", href: "/service-history", width: 21, height: 21 },
-  { label: "Connected Apps", icon: "sidebar-sync", href: "/connected-apps", width: 20, height: 20 },
-  { label: "Maintenance", icon: "sidebar-search", href: "/maintenance", width: 20, height: 20 },
-  { label: "Community Q&A", icon: "sidebar-users", href: "/community", width: 21, height: 20 },
-  { label: "Settings", icon: "sidebar-settings", href: "/settings", width: 22, height: 20 },
+  { label: "My Garage", icon: "sidebar-garage", href: "/garage", width: 22, height: 21 },
+  { label: "Find Bike Parts", icon: "sidebar-search", href: "/parts-finder", width: 20, height: 20 },
+  { label: "Bike Maintenance", icon: "sidebar-settings", href: "/maintenance", width: 20, height: 20 },
+  { label: "Ride Logs", icon: "activity", href: "/ride-logs", width: 20, height: 20 },
 ];
 
 type AppSidebarProps = {
   collapsed: boolean;
-  contentVisible: boolean;
   onToggle: () => void;
 };
 
-export function AppSidebar({ collapsed, contentVisible, onToggle }: AppSidebarProps) {
+export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
   const pathname = usePathname();
 
   return (
     <aside
-      className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${contentVisible ? styles.contentVisible : ""}`}
+      className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}
     >
       <button
         aria-controls="primary-navigation"
@@ -48,11 +44,8 @@ export function AppSidebar({ collapsed, contentVisible, onToggle }: AppSidebarPr
         title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         type="button"
       >
-        <LogoMark
-          compact={!contentVisible}
-          inverse
-          size={contentVisible ? "wide" : "default"}
-        />
+        <span className={styles.logoFull}><LogoMark inverse size="wide" /></span>
+        <span className={styles.logoCompact}><LogoMark compact inverse /></span>
       </button>
       <nav aria-label="Primary navigation" className={styles.navigation} id="primary-navigation">
         {navigation.map((item) => {
@@ -68,18 +61,19 @@ export function AppSidebar({ collapsed, contentVisible, onToggle }: AppSidebarPr
               prefetch={false}
               title={item.label}
             >
-              <Icon height={item.height} name={item.icon} width={item.width} />
+              {item.href === "/maintenance" || item.href === "/ride-logs" ? (
+                <span aria-hidden="true" className={`${styles.customIcon} ${item.href === "/maintenance" ? styles.maintenanceIcon : styles.rideIcon}`} />
+              ) : (
+                <Icon height={item.height} name={item.icon} width={item.width} />
+              )}
               <span className={styles.label}>{item.label}</span>
             </Link>
           );
         })}
       </nav>
-      <Link aria-label="Visit the NexBikes help center" className={styles.support} href={"/help" as Route} title="Need Help?">
-        <Icon name="headphones" size={36} />
-        <span className={styles.supportCopy}>
-          <strong>Need Help?</strong>
-          <small>Visit our help center</small>
-        </span>
+      <Link aria-label="Support Tickets" className={styles.support} href={"/help" as Route} title="Support Tickets">
+        <span aria-hidden="true" className={`${styles.customIcon} ${styles.supportIcon}`} />
+        <span className={styles.supportCopy}>Support Tickets</span>
       </Link>
     </aside>
   );

@@ -79,3 +79,19 @@ The supplied spare-parts and maintenance-resource tables use resource ink `#0F17
 ### Supplied Connected Apps composition
 
 The supplied Connected Apps design approves border `#D9D9D9`, copy `#3E4958`, divider `#E4E5E7`, connected status `#E8F4E3` / `#0F3807`, disconnected status `#EFF1F4` / `#0D132C`, benefit check `#0D8008`, and disconnect action `#EC3836` / `#FFCFCE`. These page-specific values use `--color-connected-*` tokens. Cards reuse the approved subtle section shadow, provider logo assets, and shared controls.
+
+The dashboard reference uses shell gradient teal `#174A4B` to deep teal `#082B2C` at 325.37°, and white cards with 4px/16px/6% and 4px/8px/6% black shadows. These dashboard-only values are centralized in `colors.scss`.
+
+The Garage Status maintenance-due icon uses the supplied amber `#F2A609` hexagon with a white exclamation mark.
+
+The dashboard summary-card hover uses a pale olive tint and olive border. Garage health uses individual 3px rounded segments with teal filled bars and light grey outlined bars; action badges use the supplied red and amber symbols.
+
+Dashboard Garage Status actions use a 42px minimum height, 8px radius, 14px horizontal padding, and a 4px content gap. All Good uses `#CDF0D8` for its border. Maintenance Due Soon uses `#FEEEC8` for its border and `#603D0E` for its text.
+
+The dashboard quick actions use the supplied white bike, rider, and tools silhouettes at their small native sizes on a `#163C3D` three-sector half wheel. Each icon and label forms a centered block within its sector. Each sector highlights with a muted green fill and lime outline on hover. The inner half disc and outer sectors form one half wheel that rotates into view and reverses on close; the plus-to-cross control follows the same timing. The shared sidebar has a lime circular edge toggle at the content boundary.
+
+The signed-in sidebar shows Dashboard, My Garage, Find Bike Parts, Bike Maintenance, and Ride Logs below the logo, with Support Tickets fixed at the bottom. The maintenance and rider icons use the supplied silhouettes. The header uses two outlined lime notification controls, lime count badges, and a rounded-square rider portrait. The quick-action wheel opens without dimming the dashboard and keeps its white close control aligned with the closed plus button.
+
+Sidebar navigation keeps the selected page in a dark teal outlined row with a lime icon. Hovering another option shows a brighter teal gradient while its icon and label remain white.
+
+The client browser favicon uses the Admin Panel logo on light browser themes and the Data Manager favicon on dark browser themes. Both files are copied from their respective applications without visual changes. The favicon link follows the browser's `prefers-color-scheme` setting and updates when that setting changes.

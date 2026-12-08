@@ -32,7 +32,7 @@
   min-width: 0;
   width: min(100%, 42.125rem);
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) 9.125rem;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.875rem;
 }
 

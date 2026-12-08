@@ -75,12 +75,22 @@ export function BikePartsCatalog({
 
   return (
     <>
-      <Card aria-labelledby="bike-parts-heading" className={styles.catalog}>
+      <Card aria-label="Bike parts" className={styles.catalog}>
         <header className={styles.header}>
-          <div>
-            <h2 id="bike-parts-heading">Manage Your Bike Parts</h2>
-            <p>Browse and manage parts on your bike.</p>
-          </div>
+        <nav aria-label="Bike part categories" className={styles.categories}>
+          {categories.map((category) => (
+            <button
+              aria-pressed={activeCategory === category.id}
+              className={activeCategory === category.id ? styles.activeCategory : ""}
+              disabled={category.disabled}
+              key={category.id}
+              onClick={() => setActiveCategory(category.id)}
+              type="button"
+            >
+              {category.label}
+            </button>
+          ))}
+        </nav>
 
           <div className={styles.controls}>
             <SearchField
@@ -104,20 +114,7 @@ export function BikePartsCatalog({
           </div>
         </header>
 
-        <nav aria-label="Bike part categories" className={styles.categories}>
-          {categories.map((category) => (
-            <button
-              aria-pressed={activeCategory === category.id}
-              className={activeCategory === category.id ? styles.activeCategory : ""}
-              disabled={category.disabled}
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              type="button"
-            >
-              {category.label}
-            </button>
-          ))}
-        </nav>
+
 
         {visibleParts.length > 0 ? (
           <div aria-live="polite" className={styles.grid}>

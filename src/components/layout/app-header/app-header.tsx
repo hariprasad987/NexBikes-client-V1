@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Icon } from "@/components/ui/icon/icon";
-import { SearchField } from "@/components/ui/search-field/search-field";
 import {
   clearAuthSession,
   getRefreshToken,
@@ -69,27 +68,23 @@ export function AppHeader() {
 
   return (
     <header className={styles.header}>
-      <SearchField
-        className={styles.globalSearch}
-        label="Search NexBikes"
-        placeholder="Search parts, bikes, or ask a question..."
-      />
       <div className={styles.actions}>
         <div className={styles.notificationActions}>
           <button
-            aria-label="Notifications"
-            className={`${styles.iconButton} ${styles.notificationButton}`}
+            aria-label="Wishlist, 12 saved items"
+            className={styles.iconButton}
             type="button"
           >
-            <Icon name="bell" size={27} />
-            <span className={styles.badge}>2</span>
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 25s-10-6.7-10-14a6 6 0 0 1 10-4.5A6 6 0 0 1 24 11c0 7.3-10 14-10 14Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg>
+            <span className={styles.badge}>12</span>
           </button>
           <button
-            aria-label="Messages"
-            className={`${styles.iconButton} ${styles.messageButton}`}
+            aria-label="Notifications, 4 unread"
+            className={styles.iconButton}
             type="button"
           >
-            <Icon name="message" size={26} />
+            <Icon name="bell" size={26} />
+            <span className={styles.badge}>4</span>
           </button>
         </div>
         <div className={styles.profileMenu} ref={profileMenuRef}>
@@ -106,14 +101,14 @@ export function AppHeader() {
               <Image alt="" fill sizes="56px" src="/images/dashboard/rider-avatar.png" />
             </span>
             <span className={styles.profileDetails}>
-              <span className={styles.profileName}>{user?.name ?? "Rider"}</span>
+              <span className={styles.profileName}>{user?.name ?? "James Johnson"}</span>
               <Icon className={styles.profileChevron} name="chevron" size={12} />
             </span>
           </button>
           {isProfileMenuOpen && (
             <div className={styles.menu} id="profile-menu" role="menu">
               <div className={styles.menuIdentity}>
-                <strong>{user?.name ?? "Rider"}</strong>
+                <strong>{user?.name ?? "James Johnson"}</strong>
                 {user?.email && <span>{user.email}</span>}
               </div>
               <button

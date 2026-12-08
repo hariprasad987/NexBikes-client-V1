@@ -1,0 +1,25 @@
+.card { min-width: 0; min-height: 26.4375rem; padding: 1.5rem; box-shadow: var(--shadow-dashboard-reference-card); container-type: inline-size; }
+.card header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.card h2 { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: var(--text-ui-h2); font-weight: var(--weight-medium); }
+.card header a { border-color: var(--color-border); color: var(--color-garage-action); min-height: 2.25rem; padding: .5rem .75rem; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.grid article { min-width: 0; min-height: 9.0625rem; border: 1px solid var(--color-border); border-radius: .5rem; box-shadow: var(--shadow-garage-card); }
+.bikeLink { display: block; min-height: 9.0625rem; padding: 1rem 1.5rem; border-radius: inherit; color: var(--color-nex-deep-end); text-decoration: none; }
+.bikeLink:hover { background: var(--background-dashboard-stat-hover); }
+.bikeLink:focus-visible { outline: 3px solid var(--color-garage-action); outline-offset: 3px; }
+.identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.identity img { object-fit: contain; flex: 0 0 auto; }
+.identity > div { min-width: 0; flex: 1; }
+.identity strong { display: block; font-size: var(--text-ui-body); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.health { display: flex; align-items: center; gap: .5rem; }
+.track { display: flex; flex: 0 1 auto; gap: 2px; min-width: 0; height: 16px; }
+.track > span { display: block; flex: 0 0 3px; width: 3px; height: 15px; border: .38px solid transparent; border-radius: 12.84px; background: linear-gradient(var(--color-white),var(--color-white)) padding-box, var(--background-dashboard-progress-empty-border) border-box; }
+.track > span.filled { border-color: transparent; background: var(--background-dashboard-progress-filled) padding-box, var(--background-dashboard-progress-filled) border-box; }
+.health b { color: var(--color-nex-deep-end); font-size: var(--text-ui-small); }
+.good,.soon { display: flex; justify-content: space-between; align-items: center; min-height: 2.625rem; gap: .25rem; margin-top: .75rem; border: 1px solid var(--color-dashboard-status-good-border); border-radius: .5rem; padding: .5rem .875rem; font-size: var(--text-ui-micro); color: var(--color-connected-check); }
+.good > span,.soon > span { display: inline-flex; align-items: center; gap: .35rem; }
+.good > svg,.soon > svg { color: var(--color-nex-olive); }
+.soon { border-color: var(--color-dashboard-status-soon-border); color: var(--color-dashboard-status-soon-text); }
+@include down("tablet-small") { .grid { grid-template-columns: 1fr; } .card { min-height: 0; } }
+@include down("mobile-small") { .card { padding: 1rem; } .bikeLink { padding: 1rem; } .identity img { width: 3.5rem; height: auto; } .track > span { flex-basis: 2px; width: 2px; } .track { gap: 1px; } }
+@container (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }

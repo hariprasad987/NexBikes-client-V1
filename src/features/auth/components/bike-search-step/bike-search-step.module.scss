@@ -133,12 +133,9 @@
   max-height: 46.875rem;
   overflow-y: auto;
   padding-right: 0;
-  scrollbar-width: none;
+  scrollbar-gutter: stable;
 }
 
-.gallery::-webkit-scrollbar {
-  display: none;
-}
 
 .loadingAnnouncement {
   @include visually-hidden;
@@ -485,3 +482,16 @@
     padding: 1rem;
   }
 }
+
+.garage .body { grid-template-columns: minmax(0, 681fr) minmax(0, 835fr); gap: clamp(1.5rem, 4vw, 5rem); }
+.garage .filters { min-height: 0; grid-template-columns: 1fr; }
+.garage .help { border: 1px solid var(--color-border); background: transparent; text-align: center; justify-items: center; grid-template-columns: 1fr; }
+.garage .help strong { justify-content: center; }
+.garage .help button { width: min(100%, 14rem); }
+.garage .gallery { max-height: 46.875rem; overflow-y: auto; padding-right: 1rem; }
+.garage .bikeGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.garageActions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 1.5rem; }
+.garageActions > button { min-width: min(100%, 11rem); }
+.garage > :last-child { margin-top: 1.5rem; }
+@container bike-search (max-width: 58rem) { .garage .body { grid-template-columns: 1fr; } .garage .gallery { max-height: none; overflow: visible; padding-right: 0; } }
+@include down("tablet-small") { .garage .body, .garage .bikeGrid { grid-template-columns: 1fr; } .garage .gallery { max-height: none; } }

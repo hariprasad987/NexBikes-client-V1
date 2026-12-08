@@ -1,12 +1,12 @@
 .shell {
   --app-sidebar-collapsed-width: 7.75rem;
-  --app-sidebar-width: 19.375rem;
+  --app-sidebar-width: 17.25rem;
 
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 19.375rem minmax(0, 1fr);
-  background: var(--color-surface-muted);
-  transition: grid-template-columns 180ms ease;
+  grid-template-columns: 17.25rem minmax(0, 1fr);
+  background: var(--background-dashboard-sidebar);
+  transition: grid-template-columns 240ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .sidebarCollapsed {
@@ -14,6 +14,30 @@
 
   grid-template-columns: var(--app-sidebar-collapsed-width) minmax(0, 1fr);
 }
+
+.sidebarEdgeToggle {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: calc(var(--app-sidebar-width) - 1.0625rem);
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--color-dashboard-logo-mark);
+  box-shadow: var(--shadow-dashboard-reference-category);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: left 240ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease;
+}
+
+.sidebarEdgeToggle:hover { background: var(--color-nex-olive); }
+.sidebarEdgeToggle:focus-visible { outline: 3px solid var(--color-nex-olive); outline-offset: 3px; }
+.sidebarEdgeToggleCollapsed svg { transform: rotate(180deg); }
+.sidebarEdgeToggle svg { transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
 
 .content {
   min-width: 0;
@@ -61,8 +85,14 @@
 
 @include down("desktop-small") {
   @include compact-shell;
+  .sidebarEdgeToggle { display: none; }
 }
 
 @include short("phone-short") {
   @include compact-shell;
+  .sidebarEdgeToggle { display: none; }
 }
+
+@media (prefers-reduced-motion: reduce) { .shell, .sidebarEdgeToggle, .sidebarEdgeToggle svg { transition: none; } }
+
+.main:has(> [data-dashboard]) { padding: 0; background: var(--background-dashboard-sidebar); }

@@ -6,6 +6,9 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from "react";
 
+import Link from "next/link";
+import type { Route } from "next";
+import { StatusPill } from "@/components/ui/status-pill/status-pill";
 import { BikeImage } from "@/components/ui/bike-image/bike-image";
 import { Icon } from "@/components/ui/icon/icon";
 import type { Bike } from "@/features/garage/types";
@@ -132,15 +135,16 @@ export function BikeSelector({ bikes, onSelect, selectedBikeId }: BikeSelectorPr
             <span className={styles.image}>
               <BikeImage alt="" fill sizes="(max-width: 768px) 75vw, 18vw" src={bike.image} />
             </span>
+            <span className={styles.status}><StatusPill tone={bike.health.score < 40 ? "danger" : bike.health.score < 70 ? "warning" : "success"}>{bike.health.score < 0 ? "? Unknown" : bike.health.score < 40 ? "Critical" : bike.health.score < 70 ? "Inspect" : "✓ All Good"}</StatusPill></span>
           </button>
         );
       })}
-      <button className={styles.addCard} type="button">
+      <Link className={styles.addCard} href={"/garage/add" as Route}>
         <span className={styles.addIcon}>
           <Icon name="add" size={19} />
         </span>
-        <span>Add New Bike</span>
-      </button>
+        <span>Add a New Bike</span>
+      </Link>
     </section>
   );
 }

@@ -232,7 +232,7 @@ function parseCatalogOption(value: unknown): BikeCatalogOption | undefined {
   return name ? { id: name, name } : undefined;
 }
 
-function getPhotoUrl(value: unknown) {
+export function getPhotoUrl(value: unknown) {
   if (typeof value === "string" && value.trim()) return value;
 
   if (!Array.isArray(value)) {

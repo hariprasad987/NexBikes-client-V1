@@ -2,20 +2,18 @@
   min-width: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 21.875rem;
-  gap: 2.125rem;
-  margin-top: 2.125rem;
+  grid-auto-columns: calc((100% - 6rem) / 5);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
   padding-inline-end: 0.0625rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline proximity;
-  scrollbar-width: none;
+
   cursor: grab;
 }
 
-.selector::-webkit-scrollbar {
-  display: none;
-}
+
 
 .dragging {
   scroll-snap-type: none;
@@ -26,7 +24,7 @@
 .bikeCard,
 .addCard {
   min-width: 0;
-  height: 16.5625rem;
+  min-height: 17.625rem;
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   background: var(--color-surface);
@@ -46,7 +44,7 @@
 .bikeCard:hover,
 .bikeCard.selected {
   border-color: var(--color-garage-selected);
-  background: var(--color-garage-selected-surface);
+  background: var(--color-surface);
   box-shadow: var(--shadow-garage-card);
 }
 
@@ -88,10 +86,10 @@
   place-content: center;
   justify-items: center;
   gap: 0.8rem;
-  border-style: dashed;
-  background: var(--color-garage-muted-surface);
+  border-style: solid;
+  background: var(--color-surface);
   color: var(--color-garage-secondary);
-  font-size: var(--text-ui-h2);
+  font-size: var(--text-ui-small);
   text-align: center;
 }
 
@@ -145,3 +143,6 @@
     flex-basis: 7.25rem;
   }
 }
+
+.status { margin-top: .75rem; }
+.addCard { text-decoration: none; }

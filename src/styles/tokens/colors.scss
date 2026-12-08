@@ -93,9 +93,19 @@
   --color-dashboard-deep: #082b2c;
   --color-dashboard-panel: #14313a;
   --color-dashboard-teal: #164849;
+  --color-dashboard-reference-teal: #174a4b;
+  --color-dashboard-quick-surface: #163c3d;
+  --color-dashboard-quick-hover: #315b41;
+  --color-dashboard-stat-hover-border: #d5dda0;
+  --color-dashboard-critical-icon: #e74c3c;
+  --color-dashboard-warning-icon: #cc8900;
   --color-dashboard-action: #626e2f;
   --color-dashboard-logo-mark: #b8dc83;
   --color-dashboard-success: #61a061;
+  --color-dashboard-status-good-border: #cdf0d8;
+  --color-dashboard-status-soon-border: #feeec8;
+  --color-dashboard-status-soon-text: #603d0e;
+  --color-dashboard-status-soon-icon: #f2a609;
   --color-dashboard-progress: #9ba47d;
   --color-dashboard-progress-track: #f3f3f3;
   --color-dashboard-soft-border: #eef2da;
@@ -156,14 +166,25 @@
   --shadow-garage-action: 0 3px 6px rgba(0, 0, 0, 0.12);
   --shadow-garage-app-icon: 0 6px 6px rgba(0, 0, 0, 0.08);
   --shadow-garage-toggle: 0 3px 1px rgba(0, 0, 0, 0.03), 0 3px 8px rgba(0, 0, 0, 0.1);
+  --shadow-dashboard-reference-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-dashboard-reference-category: 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-dashboard-stat-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+  --background-dashboard-stat-hover: linear-gradient(150deg, #ffffff 48%, #f0f4cf 100%);
+  --background-dashboard-progress-filled: linear-gradient(157.36deg, #2b6566 7.8%, #082b2c 70.72%);
+  --background-dashboard-progress-empty-border: linear-gradient(180deg, #ececec 0%, #c7c7c7 100%);
   --shadow-dashboard-card: 0 3px 6px rgba(0, 0, 0, 0.12);
   --shadow-dashboard-health-action: 0 4px 4px rgba(0, 0, 0, 0.25);
   --shadow-dashboard-row: 0 3px 3px rgba(0, 0, 0, 0.05);
   --shadow-dashboard-section: 0 3px 6px rgba(0, 0, 0, 0.06);
   --background-dashboard-sidebar: linear-gradient(
     325.37deg,
-    var(--color-dashboard-teal) -5.93%,
+    var(--color-dashboard-reference-teal) -5.93%,
     var(--color-dashboard-deep) 86.56%
+  );
+  --background-dashboard-nav-hover: linear-gradient(
+    180deg,
+    var(--color-dashboard-deep) 0%,
+    var(--color-dashboard-teal) 100%
   );
   --background-dashboard-card: linear-gradient(
     210.39deg,

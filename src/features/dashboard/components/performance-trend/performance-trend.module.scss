@@ -1,0 +1,28 @@
+.card { min-width: 0; min-height: 24.75rem; padding: 1.5rem; border-color: var(--color-border); box-shadow: var(--shadow-dashboard-reference-category); }
+.card header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.card h2 { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: var(--text-ui-h2); font-weight: var(--weight-medium); }
+.switch { display: flex; border: 1px solid var(--color-border); border-radius: 2rem; padding: .2rem; }
+.switch button { border-radius: 2rem; min-height: 2rem; padding: .5rem 1rem; font-size: var(--text-ui-small); }
+.card dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.card dl > div + div { border-left: 1px solid var(--color-border); padding-left: 1.5rem; }
+.card dt { text-transform: uppercase; color: var(--color-garage-secondary); font-size: var(--text-ui-small); }
+.card dd { margin: .5rem 0 0; color: var(--color-nex-deep-end); font-size: var(--text-display-bike); }
+.card small { font-size: var(--text-ui-micro); color: var(--color-garage-secondary); }
+.chartScroll { overflow-x: auto; overflow-y: hidden; }
+.chart { position: relative; min-width: 36rem; height: 12.25rem; padding-top: .5rem; }
+.plot { position: relative; height: 9.75rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .5rem; align-items: end; border-bottom: 1px dashed var(--color-border); background: repeating-linear-gradient(to bottom,transparent 0 2.4rem,var(--color-border) 2.4rem 2.43rem); }
+.column { position: relative; height: 100%; display: flex; align-items: end; justify-content: center; padding: 0; border: 0; background: transparent; color: inherit; }
+.column:focus-visible { outline: none; }
+.column:focus-visible .bar { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.bar { display: block; width: min(100%, 2.25rem); background: linear-gradient(to bottom,var(--color-nex-gravel),var(--color-white)); border-radius: .5rem .5rem 0 0; opacity: .48; }
+.highlight { position: relative; opacity: 1; }
+.highlight::before { position: absolute; top: -.75rem; left: 50%; width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-nex-gravel); content: ""; transform: translateX(-50%); }
+.month { position: absolute; bottom: -1.75rem; font-size: var(--text-ui-small); color: var(--color-garage-secondary); }
+.month.active { color: var(--color-connected-check); }
+.tooltip { position: absolute; z-index: 1; left: 42%; top: .25rem; width: 12.5rem; background: var(--color-white); border: 1px solid var(--color-border); border-radius: .75rem; box-shadow: var(--shadow-dashboard-reference-category); padding: .75rem 1rem; font-size: var(--text-ui-small); pointer-events: none; }
+.tooltip strong { display: flex; align-items: center; gap: .5rem; }
+.dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 50%; background: var(--color-nex-olive); }
+.tooltip hr { border: 0; border-top: 1px solid var(--color-border); }
+.tooltip p { display: flex; justify-content: space-between; gap: 1rem; margin: .5rem 0; color: var(--color-garage-secondary); }
+.tooltip b { color: var(--color-nex-deep-end); }
+@include down("tablet-small") { .card dl { grid-template-columns: 1fr; } .card dl > div + div { border: 0; padding: 0; } }

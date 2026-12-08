@@ -32,6 +32,7 @@ import { OnboardingHeader } from "../onboarding-header/onboarding-header";
 import styles from "./bike-search-step.module.scss";
 
 type BikeSearchStepProps = {
+  variant?: "onboarding" | "garage";
   onContinue: () => void;
   onPrevious?: () => void;
   onSelectBike: (bike: BikeOption) => void;
@@ -215,6 +216,7 @@ function BikeResultCard({ bike, isSelected, onSelectBike }: BikeResultCardProps)
 }
 
 export function BikeSearchStep({
+  variant = "onboarding",
   onContinue,
   onPrevious,
   onSelectBike,
@@ -540,9 +542,9 @@ export function BikeSearchStep({
   }
 
   return (
-    <section className={styles.step}>
+    <section className={`${styles.step} ${variant === "garage" ? styles.garage : ""}`}>
       <OnboardingHeader
-        description="Add your bikes to garage to get lorem ipsum details accurately"
+        description="Add your bikes to garage to get details accurately"
         title="Add Your Bike"
       />
 
@@ -688,7 +690,7 @@ export function BikeSearchStep({
         </div>
       </div>
 
-      <OnboardingActions onContinue={onContinue} onPrevious={onPrevious} onSkip={onSkip} />
+      {variant === "garage" ? <div className={styles.garageActions}><Button onClick={onSkip} variant="secondary">Cancel</Button><Button onClick={onContinue}>Continue</Button></div> : <OnboardingActions onContinue={onContinue} onPrevious={onPrevious} onSkip={onSkip} />}
     </section>
   );
 }

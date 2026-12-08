@@ -115,11 +115,11 @@ export function BikePartDetailsDrawer({
             className={styles.summary}
             headingId={titleId}
             part={part}
-            showLearnMore
+            showLearnMore={part.health >= 0}
             variant="drawer"
           />
 
-          <div aria-label="Part actions" className={styles.actions}>
+          {part.health >= 0 && <div aria-label="Part actions" className={styles.actions}>
             <Button className={styles.actionButton} leadingIcon={<Icon name="upgrade" size={19} />}>
               Upgrade Part
             </Button>
@@ -137,9 +137,9 @@ export function BikePartDetailsDrawer({
             >
               View More Details
             </ButtonLink>
-          </div>
+          </div>}
 
-          <BikePartUsage className={styles.usageCard} part={part} />
+          {part.health >= 0 && <BikePartUsage className={styles.usageCard} part={part} />}
 
           <Card className={styles.specificationsCard}>
             <h3>Part Specifications</h3>

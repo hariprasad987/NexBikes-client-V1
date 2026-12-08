@@ -2,7 +2,6 @@ import { AnimatedText } from "@/components/ui/animated-value/animated-value";
 import { BikeImage } from "@/components/ui/bike-image/bike-image";
 import { ButtonLink } from "@/components/ui/button/button";
 import { Card } from "@/components/ui/card/card";
-import { StatusPill } from "@/components/ui/status-pill/status-pill";
 import { BikeDetails } from "@/features/garage/components/bike-details/bike-details";
 import { BikeEditDialogTrigger } from "@/features/garage/components/bike-edit-dialog/bike-edit-dialog";
 import { ConnectedApps } from "@/features/garage/components/connected-apps/connected-apps";
@@ -34,14 +33,9 @@ export function BikeOverview({
                 <AnimatedText value={bike.model} />
               </p>
             </div>
-            {bike.primary && <StatusPill tone="stat">• Primary Bike</StatusPill>}
+
           </div>
-          <div className={styles.actions}>
-            <BikeEditDialogTrigger bike={bike} />
-            <ButtonLink className={styles.modifierAction} href="/bike-management" variant="secondary">
-              Go to Bike Modifier
-            </ButtonLink>
-          </div>
+
         </header>
 
         <div className={styles.bikeImage}>
@@ -57,6 +51,12 @@ export function BikeOverview({
 
       <div className={styles.information}>
         <HealthScore health={bike.health} />
+          <div className={styles.actions}>
+            <BikeEditDialogTrigger bike={bike} />
+            <ButtonLink className={styles.modifierAction} href={`/garage/modifier?bike=${encodeURIComponent(bike.id)}`} variant="secondary">
+              Go to Bike Modifier
+            </ButtonLink>
+          </div>
         <BikeDetails details={bike.details} />
         <ConnectedApps
           apps={bike.connectedApps}

@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/ui/icon/icon";
 
 export type DashboardStat = {
+  href?: string;
   icon: IconName;
   label: string;
   unit?: string;

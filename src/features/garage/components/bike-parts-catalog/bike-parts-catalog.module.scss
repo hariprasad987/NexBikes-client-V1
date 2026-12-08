@@ -1,6 +1,6 @@
 .catalog {
   min-width: 0;
-  padding: 2.125rem;
+  padding: 1.5rem;
   box-shadow: none;
   container-type: inline-size;
 }
@@ -128,7 +128,7 @@
 .grid {
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
   padding-top: 1.5rem;
 }
@@ -205,3 +205,7 @@
     transition: none;
   }
 }
+
+.header { align-items: center; border: 0; padding-bottom: 0; gap: 1rem; flex-wrap: wrap; }
+.categories { border: 0; padding: 0; flex-wrap: wrap; gap: .875rem; }
+.controls { margin-left: auto; }

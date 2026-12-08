@@ -1,0 +1,18 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button/button";
+import { SelectField } from "@/components/ui/select-field/select-field";
+import { SearchField } from "@/components/ui/search-field/search-field";
+import { DateField } from "@/components/ui/date-field/date-field";
+import { useToast } from "@/components/ui/toast-provider/toast-provider";
+import { garageRequest, type ModifierPart } from "@/features/garage/api";
+import styles from "./modifier-selection.module.scss";
+type Options = {items:{id:string;value:string}[];hasMore:boolean};
+export function ModifierSelection({bikeId,parts}:{bikeId:string;parts:ModifierPart[]}) {
+ const [partId,setPartId]=useState(""); const [query,setQuery]=useState(""); const [items,setItems]=useState<Options["items"]>([]); const [selected,setSelected]=useState(""); const [date,setDate]=useState(""); const [loading,setLoading]=useState(false); const [saving,setSaving]=useState(false); const [page,setPage]=useState(1); const [more,setMore]=useState(false); const {showToast}=useToast();
+ const part=parts.find(p=>p.id===partId);
+ useEffect(()=>{if(!partId)return;let cancelled=false;const timer=setTimeout(()=>{setLoading(true);setSelected("");setItems([]);setPage(1);void garageRequest<Options>(`/${encodeURIComponent(bikeId)}/modifiable-parts/${encodeURIComponent(partId)}/options?search=${encodeURIComponent(query)}&page=1&limit=20`).then(result=>{if(!cancelled){setItems(result.items);setMore(result.hasMore);}}).catch(error=>{if(!cancelled)showToast({message:error.message,tone:"error"});}).finally(()=>{if(!cancelled)setLoading(false);});},250);return()=>{cancelled=true;clearTimeout(timer);};},[bikeId,partId,query,showToast]);
+ async function loadMore(){setLoading(true);try{const result=await garageRequest<Options>(`/${encodeURIComponent(bikeId)}/modifiable-parts/${encodeURIComponent(partId)}/options?search=${encodeURIComponent(query)}&page=${page+1}&limit=20`);setItems(current=>[...current,...result.items]);setPage(page+1);setMore(result.hasMore);}catch(error){showToast({message:error instanceof Error?error.message:"Unable to load options.",tone:"error"});}finally{setLoading(false);}}
+ async function save(){if(!selected||saving)return;setSaving(true);try{await garageRequest(`/${encodeURIComponent(bikeId)}/modifications`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({partId,selectedSKUName:selected,...(date?{date}: {})})});showToast({message:"Bike modification saved.",tone:"success"});}catch(error){showToast({message:error instanceof Error?error.message:"Unable to save modification.",tone:"error"});}finally{setSaving(false);}}
+ return <div className={styles.selection}><SelectField label="Part you changed" value={partId} onValueChange={value=>{setPartId(value);setQuery("");setSelected("");}} options={parts.map(p=>({label:p.name,value:p.id}))}/>{part && <><p>Currently fitted: <strong>{part.savedSelection?.selectedSKUName || part.defaultPart || "Not recorded"}</strong></p><SearchField label="Search replacement parts" placeholder="Search replacement parts" value={query} onChange={e=>setQuery(e.target.value)}/><SelectField label="Part you fitted" value={selected} onValueChange={setSelected} options={items.map(item=>({label:item.value,value:item.value}))} disabled={loading}/>{loading && <p role="status">Loading parts…</p>}{more && <Button disabled={loading} variant="text" onClick={loadMore}>Load more parts</Button>}<DateField label="Installation date" value={date} onValueChange={setDate} name="installationDate"/><Button disabled={!selected||saving||loading} onClick={save}>{saving?"Saving…":"Save modification"}</Button></>}</div>;
+}
