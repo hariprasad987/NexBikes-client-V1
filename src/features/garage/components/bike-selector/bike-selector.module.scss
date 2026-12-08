@@ -1,148 +1,32 @@
-.selector {
-  min-width: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 6rem) / 5);
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding-inline-end: 0.0625rem;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline proximity;
-
-  cursor: grab;
-}
-
-
-
-.dragging {
-  scroll-snap-type: none;
-  cursor: grabbing;
-  user-select: none;
-}
-
-.bikeCard,
-.addCard {
-  min-width: 0;
-  min-height: 17.625rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-surface);
-  text-align: left;
-  overflow: hidden;
-  scroll-snap-align: start;
-}
-
-.bikeCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  transition: background-color 360ms ease, border-color 360ms ease, box-shadow 360ms ease;
-}
-
-.bikeCard:hover,
-.bikeCard.selected {
-  border-color: var(--color-garage-selected);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-garage-card);
-}
-
-.name {
-  position: relative;
-  z-index: 1;
-  color: var(--color-black);
-  font-size: var(--text-display-section);
-  font-weight: var(--weight-medium);
-  overflow-wrap: anywhere;
-  transition: color 360ms ease;
-}
-
-.selected .name {
-  color: var(--color-garage-selected);
-}
-
-.model {
-  position: relative;
-  z-index: 1;
-  margin-top: 0.2rem;
-  color: var(--color-text-muted);
-  font-size: var(--text-ui-small);
-}
-
-.image {
-  position: relative;
-  flex: 0 0 10.3125rem;
-  width: 100%;
-  margin-top: 0.875rem;
-}
-
-.image img {
-  object-fit: contain;
-}
-
-.addCard {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.8rem;
-  border-style: solid;
-  background: var(--color-surface);
-  color: var(--color-garage-secondary);
-  font-size: var(--text-ui-small);
-  text-align: center;
-}
-
-.addCard:hover {
-  border-color: var(--color-garage-selected);
-  background: var(--color-lime-16);
-  color: var(--color-garage-selected);
-}
-
-.addIcon {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px dashed var(--color-garage-selected-border);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--color-garage-selected);
-}
-
-@include down("desktop-large") {
-  .selector {
-    grid-auto-columns: minmax(18rem, 21.875rem);
-    gap: 1rem;
-  }
-}
-
-@include down("tablet") {
-  .bikeCard,
-  .addCard {
-    height: 14.5rem;
-  }
-
-  .image {
-    flex-basis: 8.25rem;
-  }
-}
-
-@include down("mobile") {
-  .selector {
-    grid-auto-columns: min(82vw, 21.875rem);
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .bikeCard,
-  .addCard {
-    height: 13.5rem;
-  }
-
-  .image {
-    flex-basis: 7.25rem;
-  }
-}
-
-.status { margin-top: .75rem; }
-.addCard { text-decoration: none; }
+.carousel { position: relative; min-width: 0; margin-top: 1.5rem; }
+.selector { min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(20rem, calc(100% - 1rem)); gap: 1.5rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none; }
+.selector::-webkit-scrollbar { display: none; }
+.selector:focus-visible { outline: 2px solid var(--color-nex-olive); outline-offset: 2px; border-radius: .75rem; }
+.selector > * { scroll-snap-align: start; }
+.scrollButton { position: absolute; z-index: 3; top: 50%; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--color-border-grey); border-radius: 50%; background: var(--color-white); box-shadow: var(--shadow-garage-card); color: var(--color-nex-olive); cursor: pointer; transform: translateY(-50%); transition: background-color 180ms ease, color 180ms ease; }
+.scrollButton:hover { background: var(--color-nex-olive); color: var(--color-white); }
+.scrollButton:focus-visible { outline: 2px solid var(--color-nex-lime); outline-offset: 2px; }
+.scrollLeft { left: .5rem; }
+.scrollRight { right: .5rem; }
+.bikeCard, .addCard { min-width: 0; min-height: 17.625rem; border: 1px solid var(--color-border-grey); border-radius: .75rem; background: var(--color-white); padding: 1.5rem; text-decoration: none; }
+.bikeCard { position: relative; display: flex; flex-direction: column; text-align: left; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.bikeCard:hover, .bikeCard:focus-visible, .addCard:hover, .addCard:focus-visible { border-color: var(--color-nex-olive); box-shadow: var(--shadow-garage-card); }
+.bikeCard:focus-visible, .addCard:focus-visible { outline: 2px solid var(--color-nex-lime); outline-offset: 2px; }
+.selectBike { min-width: 0; min-height: 0; width: 100%; flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.selectBike:focus-visible { outline: 2px solid var(--color-nex-lime); outline-offset: 3px; }
+.name { min-width: 0; max-width: calc(100% - 2rem); color: var(--color-black); font-size: clamp(.95rem, 1.05vw, 1.2rem); font-weight: var(--weight-medium); line-height: 1.25; overflow-wrap: anywhere; }
+.nameWithPrimary { max-width: calc(100% - 7.5rem); }
+.cardControls { position: absolute; z-index: 2; top: 1.5rem; right: 1.5rem; display: flex; align-items: center; gap: .45rem; }
+.primary { flex: 0 0 auto; border-radius: .35rem; background: var(--color-nex-deep-end); color: var(--color-white); font-size: .75rem; padding: .2rem .45rem; }
+.model { margin-top: .15rem; color: var(--color-garage-secondary); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.image { position: relative; display: block; width: 100%; flex: 1; min-height: 0; margin-top: .65rem; }
+.image img { object-fit: contain; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .7rem; min-height: 1.65rem; }
+.critical, .inspect, .good { display: inline-flex; align-items: center; gap: .25rem; min-height: 1.6rem; padding: .15rem .35rem; border: 1px solid currentColor; border-radius: .5rem; font-size: .75rem; white-space: nowrap; }
+.critical { color: var(--color-garage-card-critical); background: var(--color-garage-card-critical-surface); }
+.inspect { color: var(--color-garage-card-inspect); background: var(--color-garage-card-inspect-surface); }
+.good { color: var(--color-garage-card-good); background: var(--color-garage-card-good-surface); }
+.addCard { display: grid; place-content: center; justify-items: center; gap: .8rem; color: var(--color-garage-secondary); font-size: .9rem; text-align: center; }
+.addIcon { width: 3rem; height: 3rem; border: 1px dashed var(--color-garage-selected-border); border-radius: 50%; display: grid; place-items: center; color: var(--color-nex-olive); }
+@include down("tablet-small") { .selector { gap: 1rem; } .bikeCard, .addCard { min-height: 17rem; } }
+@media (prefers-reduced-motion: reduce) { .bikeCard { transition: none; } }

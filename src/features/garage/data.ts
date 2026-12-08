@@ -1,6 +1,7 @@
 import garageDataSource from "./data.json";
 
 import type {
+  Bike,
   BikeManagementCategoryId,
   BikePartDetailIcon,
   BikePartDetailPageData,
@@ -206,6 +207,32 @@ export const garageData: GarageData = {
 };
 
 export const bikes = garageData.bikes;
+
+export type GaragePageBike = Bike & { criticalCount: number; inspectCount: number; mileage?: string; hours?: string };
+
+export const garagePageBikes: GaragePageBike[] = garageDataSource.garagePage.cards.map((card) => {
+  const base = bikes.find((bike) => bike.id === card.id);
+  if (!base) throw new Error(`Unknown Garage page bike: ${card.id}`);
+  return {
+    ...base,
+    name: card.name,
+    model: card.model,
+    image: card.image,
+    connectedApps: card.id === "lightning-fast" ? garageDataSource.garagePage.selectedBike.connectedApps.map((app) => ({ ...app, provider: parseProvider(app.provider) })) : base.connectedApps,
+    editDetails: card.id === "lightning-fast" ? garageDataSource.garagePage.selectedBike.editDetails : base.editDetails,
+    details: card.id === "lightning-fast" ? garageDataSource.garagePage.selectedBike.details : base.details,
+    partCategories: card.id === "lightning-fast" ? garageDataSource.garagePage.selectedBike.partCategories : base.partCategories,
+    rideUsage: card.id === "lightning-fast" ? garageDataSource.garagePage.selectedBike.rideUsage : base.rideUsage,
+    primary: "primary" in card ? card.primary : false,
+    health: { ...base.health, score: card.health },
+    criticalCount: card.critical,
+    inspectCount: card.inspect,
+    mileage: "mileage" in card ? card.mileage : undefined,
+    hours: "hours" in card ? card.hours : undefined,
+  };
+});
+
+export const garageArchivedCount = garageDataSource.garagePage.archivedCount;
 
 export const connectedAppLinkingProfiles = garageData.connectedAppLinkingProfiles;
 

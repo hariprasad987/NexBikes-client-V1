@@ -96,3 +96,4 @@
 @media (prefers-reduced-motion: reduce) { .shell, .sidebarEdgeToggle, .sidebarEdgeToggle svg { transition: none; } }
 
 .main:has(> [data-dashboard]) { padding: 0; background: var(--background-dashboard-sidebar); }
+.main:has(> [data-garage]) { padding: 0; background: var(--background-dashboard-sidebar); }

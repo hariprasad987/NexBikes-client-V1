@@ -24,8 +24,7 @@ export function ConnectedApps({
 
   return (
     <>
-      <section className={styles.apps}>
-        <h3>Connected Apps</h3>
+      <section aria-label="Connected apps" className={styles.apps}>
         <div className={styles.list}>
           {apps.map((app) => (
             <button
@@ -44,18 +43,6 @@ export function ConnectedApps({
                   <AnimatedText value={app.status} />
                 </span>
               </span>
-              {app.bikes.length > 0 && (
-                <span className={styles.bike}>
-                  {app.bikes.map((bike, index) => (
-                    <span
-                      className={index > 0 ? styles.linkedBike : ""}
-                      key={`${app.name}-bike-${index}`}
-                    >
-                      <AnimatedText value={bike} />
-                    </span>
-                  ))}
-                </span>
-              )}
             </button>
           ))}
         </div>

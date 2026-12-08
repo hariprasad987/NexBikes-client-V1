@@ -550,6 +550,52 @@
       ]
     }
   ],
+  "garagePage": {
+    "archivedCount": 2,
+    "cards": [
+      { "id": "lightning-fast", "name": "Pace Killer", "model": "Ultimate CF SLX 8 Di2", "image": "/images/bikes/road-bike.png", "primary": true, "critical": 1, "inspect": 2, "health": 52, "mileage": "1,456 mi", "hours": "72.4 hrs" },
+      { "id": "trail-beast", "name": "The Renegade", "model": "Trek Fuel EX 8 Gen 6", "image": "/images/bikes/trail-bike.png", "critical": 1, "inspect": 2, "health": 52 },
+      { "id": "gravel-king", "name": "Night Fury", "model": "Rotwild R.R275 X ULTRA", "image": "/images/bikes/gravel-bike.png", "critical": 0, "inspect": 0, "health": 91 },
+      { "id": "endurance-ace", "name": "Earthquake", "model": "Ibis Ripmo AF Deore Bike", "image": "/images/bikes/trail-bike.png", "critical": 0, "inspect": 0, "health": 94 }
+    ],
+    "selectedBike": {
+      "connectedApps": [
+        { "bikes": ["Pace Killer"], "name": "Strava", "provider": "strava", "status": "In Sync" },
+        { "bikes": [], "name": "Garmin Connect", "provider": "garmin", "status": "Not Synced" }
+      ],
+      "editDetails": { "brand": "Canyon", "series": "Aeroad", "model": "Aeroad CF SLX 8 Di2", "year": "2025", "frameSize": "L (184–190 cm)", "purchaseDate": "2026-02-11", "serialNumber": "WTU1234X5678" },
+      "details": [
+        { "label": "Brand", "value": "Canyon" },
+        { "label": "Series", "value": "Aeroad" },
+        { "label": "Model", "value": "Aeroad CF SLX 8 Di2" },
+        { "label": "Model Year", "value": "2025" },
+        { "label": "Frame Type", "value": "Carbon Fibre (CF)" },
+        { "label": "Frame Size", "value": "L (184–190 cm)" },
+        { "label": "Date of Purchase", "value": "11/02/2026" },
+        { "label": "Serial Number", "value": "WTU1234X5678" }
+      ],
+      "partCategories": [
+        { "name": "Fork Frame & Fit", "parts": 7, "critical": 1, "attention": 2 },
+        { "name": "Brake & Rotors", "parts": 21, "critical": 1, "attention": 2 },
+        { "name": "Wheels", "parts": 4, "attention": 2 },
+        { "name": "Cockpit", "parts": 21, "attention": 2 },
+        { "name": "Drivetrain", "parts": 7 },
+        { "name": "E-System", "parts": 7 }
+      ],
+      "rideUsage": {
+        "dateStart": "2026-05-14", "dateEnd": "2026-06-12", "chartTitle": "Pace Killer ride usage", "axisMaximum": 600,
+        "axisLabels": [600, 450, 300, 150, 0],
+        "chartLabels": ["14 May", "15 May", "16 May", "17 May", "18 May", "19 May", "20 May", "01 Jun", "02 Jun", "03 Jun", "04 Jun", "05 Jun"],
+        "chartValues": [242, 280, 204, 176, 520, 291, 328, 272, 231, 184, 318, 354],
+        "metrics": [
+          { "label": "Rides", "value": "12" },
+          { "label": "Distance", "value": "256 mi" },
+          { "label": "Time", "value": "14h 32m" },
+          { "label": "Elev. Gain", "value": "4,250 m" }
+        ]
+      }
+    }
+  },
   "bikes": [
     {
       "id": "trail-beast",

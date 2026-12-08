@@ -15,7 +15,7 @@
 .heading h1 {
   margin: 0;
   color: var(--color-black);
-  font-size: 2.125rem;
+  font-size: clamp(1.75rem, 2.2vw, 2.125rem);
   font-weight: var(--weight-bold);
   line-height: 1;
   letter-spacing: 0.035em;
@@ -30,23 +30,22 @@
 
 .tools {
   min-width: 0;
-  width: min(100%, 42.125rem);
+  width: min(100%, 38rem);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.875rem;
 }
 
-.tools > button {
-  min-height: 3rem;
-  box-shadow: var(--shadow-garage-action);
-  font-size: var(--text-ui-body);
-}
+.archive { min-height: 3rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .75rem; border: 1px solid var(--color-border-grey); border-radius: .5rem; background: var(--color-white); color: var(--color-nex-olive); text-decoration: none; white-space: nowrap; }
+.archive:hover, .archive:focus-visible { border-color: var(--color-nex-olive); background: var(--color-lime-16); }
+.archive:focus-visible { outline: 2px solid var(--color-nex-lime); outline-offset: 2px; }
 
 .search {
   --search-accent: var(--color-primary);
   --search-border: var(--color-garage-control-border);
   --search-placeholder: var(--color-garage-placeholder);
   border-radius: 0.5rem;
+  min-height: 3rem;
 }
 
 @include down("desktop-large") {

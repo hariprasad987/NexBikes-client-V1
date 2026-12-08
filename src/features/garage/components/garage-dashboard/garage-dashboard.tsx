@@ -1,42 +1,47 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/components/ui/toast-provider/toast-provider";
+import type { BikeCardAction } from "@/features/garage/components/bike-card-menu/bike-card-menu";
 
 import { BikeOverview } from "@/features/garage/components/bike-overview/bike-overview";
 import { BikeSelector } from "@/features/garage/components/bike-selector/bike-selector";
 import { GarageHeading } from "@/features/garage/components/garage-heading/garage-heading";
 import { PartsCard } from "@/features/garage/components/parts-card/parts-card";
 import { RideUsageCard } from "@/features/garage/components/ride-usage-card/ride-usage-card";
-import { connectedAppLinkingProfiles } from "@/features/garage/data";
-import { useSavedBikes } from "@/features/garage/use-saved-bikes";
-import { Button, ButtonLink } from "@/components/ui/button/button";
-import { setBikeState } from "@/features/garage/api";
-import { useToast } from "@/components/ui/toast-provider/toast-provider";
+import { connectedAppLinkingProfiles, garageArchivedCount, garagePageBikes } from "@/features/garage/data";
 
 import styles from "./garage-dashboard.module.scss";
 
 export function GarageDashboard() {
-  const {bikes: allBikes, loading, failed, reload} = useSavedBikes();
-  const [selectedBikeId, setSelectedBikeId] = useState("");
-  const [query,setQuery] = useState("");
-  const [saving,setSaving] = useState(false);
-  const {showToast}=useToast();
-  const bikes=allBikes.filter(b=>b.state === "active");
-  const selectedBike=bikes.find(b=>b.id === selectedBikeId) ?? bikes[0];
-  const visible=bikes.filter(b=>`${b.name} ${b.model}`.toLowerCase().includes(query.toLowerCase()));
-  async function archive(state:"archived"|"sold") {
-   if(!selectedBike || saving) return; setSaving(true);
-   try {await setBikeState(selectedBike.id,state); await reload(); showToast({message:state === "sold" ? "Bike marked as sold." : "Bike archived.",tone:"success"});}
-   catch(error){showToast({message:error instanceof Error ? error.message : "Unable to update bike.",tone:"error"});} finally {setSaving(false);}
+  const [selectedBikeId, setSelectedBikeId] = useState(garagePageBikes[0]?.id ?? "");
+  const [query, setQuery] = useState("");
+  const [primaryBikeId, setPrimaryBikeId] = useState(garagePageBikes.find((bike) => bike.primary)?.id ?? "");
+  const [hiddenBikeIds, setHiddenBikeIds] = useState<string[]>([]);
+  const [additionalArchivedCount, setAdditionalArchivedCount] = useState(0);
+  const { showToast } = useToast();
+  const pageBikes = garagePageBikes.filter((bike) => !hiddenBikeIds.includes(bike.id)).map((bike) => ({ ...bike, primary: bike.id === primaryBikeId }));
+  const visible = pageBikes.filter((bike) => `${bike.name} ${bike.model}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const selectedBike = visible.find((bike) => bike.id === selectedBikeId) ?? visible[0];
+
+  function handleMenuAction(id: string, action: BikeCardAction) {
+    const bike = pageBikes.find((candidate) => candidate.id === id);
+    if (!bike) return;
+    if (action === "default") {
+      setPrimaryBikeId(id);
+      showToast({ message: `${bike.name} is now your default bike.`, tone: "success" });
+      return;
+    }
+    setHiddenBikeIds((current) => [...current, id]);
+    if (action === "archive" || action === "sold") setAdditionalArchivedCount((current) => current + 1);
+    showToast({ message: action === "archive" ? `${bike.name} archived.` : action === "sold" ? `${bike.name} marked as sold.` : `${bike.name} removed.`, tone: "success" });
   }
 
   return (
-    <section className={styles.page}>
-      <GarageHeading archivedCount={allBikes.length-bikes.length} query={query} onSearch={setQuery} />
-      <BikeSelector bikes={visible} onSelect={setSelectedBikeId} selectedBikeId={selectedBike?.id ?? ""} />
-      {loading && <p role="status">Loading your bikes…</p>}
-      {failed && <Button onClick={reload} variant="secondary">Retry loading bikes</Button>}
-      {!loading && !failed && !selectedBike && <p>Your garage is empty. <ButtonLink href="/garage/add" variant="text">Add your first bike</ButtonLink></p>}
+    <section className={styles.page} data-garage>
+      <GarageHeading archivedCount={garageArchivedCount + additionalArchivedCount} query={query} onSearch={setQuery} />
+      <BikeSelector bikes={visible} onMenuAction={handleMenuAction} onSelect={setSelectedBikeId} selectedBikeId={selectedBike?.id ?? ""} />
+      {visible.length === 0 && <p className={styles.empty}>No bikes match your search.</p>}
       {selectedBike && <>
 
       <section
@@ -46,18 +51,15 @@ export function GarageDashboard() {
         <div className={styles.overviewColumn}>
           <BikeOverview
             bike={selectedBike}
-            bikes={bikes}
+            bikes={pageBikes}
             linkingProfiles={connectedAppLinkingProfiles}
           />
         </div>
         <div className={styles.secondaryContent}>
-          <div className={styles.statusGrid}>
-            <PartsCard bikeId={selectedBike.id} categories={selectedBike.partCategories} />
-          </div>
-          <RideUsageCard bikeId={selectedBike.id} usage={selectedBike.rideUsage} />
+          <PartsCard bikeId={selectedBike.id} categories={selectedBike.partCategories} />
+          <RideUsageCard usage={selectedBike.rideUsage} />
         </div>
       </section>
-      <div className={styles.lifecycle}><Button disabled={saving} onClick={()=>archive("archived")} variant="secondary">Archive bike</Button><Button disabled={saving} onClick={()=>archive("sold")} variant="secondary">Mark as sold</Button></div>
       </>}
     </section>
   );

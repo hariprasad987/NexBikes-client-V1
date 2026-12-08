@@ -59,6 +59,7 @@ export type MaintenanceItem = {
 
 export type PartCategory = {
   attention?: number;
+  critical?: number;
   disabled?: boolean;
   name: string;
   parts?: number;

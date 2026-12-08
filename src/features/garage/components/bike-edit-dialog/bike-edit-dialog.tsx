@@ -9,6 +9,7 @@ import { Dialog } from "@/components/ui/dialog/dialog";
 import { Icon } from "@/components/ui/icon/icon";
 import { TextField } from "@/components/ui/text-field/text-field";
 import { ToggleSwitch } from "@/components/ui/toggle-switch/toggle-switch";
+import { BikeSpecIcon } from "@/features/garage/components/bike-spec-icon/bike-spec-icon";
 import type { Bike } from "@/features/garage/types";
 
 import styles from "./bike-edit-dialog.module.scss";
@@ -20,7 +21,7 @@ export function BikeEditDialogTrigger({ bike }: { bike: Bike }) {
 
   return (
     <>
-      <Button aria-haspopup="dialog" onClick={() => setIsOpen(true)}>Edit Bike Details</Button>
+      <Button aria-haspopup="dialog" leadingIcon={<BikeSpecIcon />} onClick={() => setIsOpen(true)}>Edit Bike Details</Button>
       {isOpen && <BikeEditDialog bike={bike} onClose={() => setIsOpen(false)} />}
     </>
   );

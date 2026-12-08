@@ -1,11 +1,17 @@
-.overview { min-width: 0; display: grid; gap: 1.5rem; padding: 1.5rem; box-shadow: none; }
+.overview { min-width: 0; min-height: 70.77rem; container-type: inline-size; display: grid; align-content: start; gap: 1.5rem; padding: 1.5rem; box-shadow: none; }
 .hero { min-width: 0; display: grid; gap: 1.5rem; }
 .header, .summary, .identity { min-width: 0; }
 .header h2 { margin: 0 0 .5rem; font-size: var(--text-display-bike); color: var(--color-black); overflow-wrap: anywhere; }
 .header p { margin: 0; font-size: var(--text-ui-small); color: var(--color-garage-secondary); }
+.summary { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; }
+.rideStats { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rideStats > span { min-height: 2.5rem; display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--color-border); border-radius: 999px; padding: .4rem .7rem; color: var(--color-dark-grey); background: var(--color-white); box-shadow: var(--shadow-garage-card); white-space: nowrap; }
+.rideStats > span > span { font-size: 1.1rem; }
 .bikeImage { position: relative; width: 100%; aspect-ratio: 522/290; border: 1px solid var(--color-border); border-radius: .75rem .75rem 0 0; }
 .bikeImage img { object-fit: contain; padding: 1rem; }
 .information { min-width: 0; display: grid; gap: 1.5rem; }
 .actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
-.actions > button,.modifierAction { min-width: 0; background: var(--background-dashboard-card); color: var(--color-white); border: 0; font-size: var(--text-ui-small); padding: .875rem .5rem; box-shadow: var(--shadow-garage-control); }
+.actions > button, .actions > .modifierAction { min-width: 0; min-height: 3rem; background: var(--background-dashboard-health); color: var(--color-white); border: 0; font-size: var(--text-ui-small); padding: .875rem .5rem; box-shadow: var(--shadow-garage-control); }
+.actions > button:hover, .actions > .modifierAction:hover { background: var(--background-dashboard-health); color: var(--color-white); }
 @include down("mobile") { .overview { padding: 1rem; } .actions { grid-template-columns: 1fr; gap: .75rem; } }
+@include down("wide") { .overview { min-height: 0; } }

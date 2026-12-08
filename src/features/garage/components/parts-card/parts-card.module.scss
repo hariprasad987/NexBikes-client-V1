@@ -1,10 +1,17 @@
 .card { min-width: 0; padding: 1.5rem; box-shadow: none; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-.header h2 { margin: 0; font-size: var(--text-ui-h2); color: var(--color-dark-grey); }
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; }
-.category { min-width: 0; display: grid; align-content: start; gap: .875rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .75rem; box-shadow: var(--shadow-garage-card); }
-.category strong { font-size: var(--text-ui-body); font-weight: var(--weight-medium); }
-.category strong span { font-weight: var(--weight-regular); }
-.status { display: flex; gap: .25rem; flex-wrap: wrap; }
-@include down("wide") { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@include down("tablet-small") { .grid { grid-template-columns: 1fr; } .card,.category { padding: 1rem; } }
+.header h2 { margin: 0; color: var(--color-garage-ink); font-size: var(--text-ui-h2); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.category { min-width: 0; min-height: 9.6rem; display: grid; align-content: start; gap: .9rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-white); box-shadow: var(--shadow-garage-card); }
+.category > svg { color: var(--color-nex-deep-end); }
+.category h3 { margin: 0; color: var(--color-nex-deep-end); font-size: .95rem; font-weight: var(--weight-regular); overflow-wrap: anywhere; }
+.category h3 strong { font-weight: var(--weight-medium); }
+.category h3 span { font-weight: var(--weight-regular); }
+.status { display: flex; gap: .3rem; flex-wrap: wrap; }
+.status span { display: inline-flex; align-items: center; gap: .2rem; min-height: 1.5rem; padding: .1rem .3rem; border: 1px solid currentColor; border-radius: .45rem; font-size: .7rem; white-space: nowrap; }
+.status svg { flex: 0 0 auto; }
+.critical { color: var(--color-garage-card-critical); background: var(--color-garage-card-critical-surface); }
+.inspect { color: var(--color-garage-card-inspect); background: var(--color-garage-card-inspect-surface); }
+.good { color: var(--color-garage-card-good); background: var(--color-garage-card-good-surface); }
+@include down("wide") { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@include down("tablet-small") { .grid { grid-template-columns: 1fr; } .card, .category { padding: 1rem; } }

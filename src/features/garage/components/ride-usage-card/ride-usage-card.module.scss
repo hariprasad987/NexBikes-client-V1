@@ -2,6 +2,7 @@
 .header { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
 .header h2 { margin: 0; font-size: var(--text-ui-h1); }
 .header p { margin: .5rem 0 0; color: var(--color-garage-secondary); }
+.range { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; border: 1px solid var(--color-nex-olive); border-radius: .5rem; padding: .5rem .75rem; color: var(--color-nex-olive); white-space: nowrap; }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 0 1.5rem; gap: 1.5rem; }
 .metrics > div + div { border-left: 1px solid var(--color-border); padding-left: 1.5rem; }
 .metrics dt { color: var(--color-garage-secondary); text-transform: uppercase; letter-spacing: .05em; }
